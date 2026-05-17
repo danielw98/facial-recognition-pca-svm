@@ -1,0 +1,394 @@
+/* ── Fonts ──────────────────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* ── Design tokens ──────────────────────────────────────────────────────── */
+:root {
+  --accent:          #0d9488;
+  --accent-strong:   #0f766e;
+  --accent-soft:     rgba(13, 148, 136, 0.08);
+  --accent-tint:     #f0fdf9;
+
+  --ink:             #0f172a;
+  --ink-soft:        #1e293b;
+  --muted:           #64748b;
+  --muted-soft:      #94a3b8;
+
+  --surface:         #ffffff;
+  --surface-muted:   #f8f9fb;
+  --surface-sunken:  #f1f5f9;
+  --border:          #e2e8f0;
+  --border-soft:     #f1f5f9;
+
+  --shadow-sm:       0 1px 6px rgba(15, 23, 42, 0.05);
+  --shadow-md:       0 4px 18px rgba(15, 23, 42, 0.07);
+  --radius-sm:       8px;
+  --radius-md:       12px;
+  --radius-lg:       16px;
+
+  --nav-height:      62px;
+}
+
+/* ── Base ───────────────────────────────────────────────────────────────── */
+body {
+  background-color: var(--surface-muted);
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  font-size: 17px;
+  color: var(--ink-soft);
+  line-height: 1.65;
+}
+
+/* Soft textured background: subtle radial wash, no extra assets */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    radial-gradient(1200px 600px at 85% -10%, rgba(13, 148, 136, 0.06), transparent 60%),
+    radial-gradient(900px 500px at -10% 20%, rgba(15, 23, 42, 0.03), transparent 60%);
+}
+
+/* ── Navbar ─────────────────────────────────────────────────────────────── */
+.site-navbar {
+  background-color: rgba(255, 255, 255, 0.78);
+  backdrop-filter: saturate(180%) blur(14px);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 1px 10px rgba(15, 23, 42, 0.04);
+  position: relative;
+}
+
+.site-navbar::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -1px; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent) 30%, var(--accent) 70%, transparent);
+  opacity: 0.55;
+}
+
+.site-navbar .navbar-brand {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  color: var(--ink);
+}
+
+.brand-eigen { color: var(--accent); }
+.brand-sep   { color: var(--muted-soft); margin: 0 0.25em; font-weight: 500; }
+
+.site-navbar .nav-link {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #374151;
+  padding: 0.5rem 0.85rem;
+  border-radius: 8px;
+  transition: color 0.15s, background-color 0.15s;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.site-navbar .nav-link i {
+  font-size: 0.95rem;
+  opacity: 0.8;
+}
+
+.site-navbar .nav-link:hover {
+  color: var(--accent);
+  background-color: var(--accent-soft);
+}
+
+.site-navbar .nav-link.active {
+  color: var(--accent) !important;
+  background-color: var(--accent-soft);
+  font-weight: 600;
+}
+
+.site-navbar .nav-link.active i { opacity: 1; }
+
+/* ── Buttons ────────────────────────────────────────────────────────────── */
+.btn-accent {
+  background-color: var(--accent);
+  color: #fff;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.5rem 1.05rem;
+  transition: background-color 0.15s, border-color 0.15s, transform 0.1s;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.btn-accent:hover {
+  background-color: var(--accent-strong);
+  border-color: var(--accent-strong);
+  color: #fff;
+}
+
+.btn-accent:active { transform: translateY(1px); }
+
+.btn-outline-accent {
+  background-color: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.5rem 1.05rem;
+  transition: background-color 0.15s, color 0.15s;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.btn-outline-accent:hover {
+  background-color: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+/* ── Headings ───────────────────────────────────────────────────────────── */
+h1, .h1 { font-size: 2rem;   font-weight: 700; line-height: 1.2;  color: var(--ink); }
+h2, .h2 { font-size: 1.6rem; font-weight: 600; line-height: 1.25; color: var(--ink); }
+h3, .h3 { font-size: 1.3rem; font-weight: 600; color: var(--ink-soft); }
+h4, .h4 { font-size: 1.1rem; font-weight: 600; color: var(--ink-soft); }
+h5, .h5 { font-size: 1rem;   font-weight: 600; color: var(--ink-soft); }
+h6, .h6 { font-size: 0.78rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+
+/* ── Cards ──────────────────────────────────────────────────────────────── */
+.card {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.card-body { padding: 1.5rem; }
+
+.card.shadow-sm {
+  box-shadow: var(--shadow-sm) !important;
+  border: 1px solid var(--border);
+}
+
+.card.shadow-sm:hover {
+  box-shadow: var(--shadow-md) !important;
+}
+
+.surface-muted {
+  background-color: var(--surface-sunken);
+}
+
+/* Stat cards with colored top accent */
+.stat-card {
+  border-top: 3px solid var(--accent);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md) !important;
+}
+
+/* ── Math display (centered, enlarged formulas) ─────────────────────────── */
+.math-display {
+  font-size: 1.15em;
+  padding: 0.3rem 0;
+}
+
+/* ── Code ───────────────────────────────────────────────────────────────── */
+code {
+  color: var(--accent-strong);
+  background-color: var(--accent-tint);
+  padding: 0.12em 0.35em;
+  border-radius: 4px;
+  font-size: 0.875em;
+}
+
+pre {
+  font-size: 0.78rem;
+  overflow-x: auto;
+  background-color: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 1rem 1.25rem;
+}
+
+pre code { background: none; padding: 0; color: inherit; }
+
+/* ── Progress bars ──────────────────────────────────────────────────────── */
+.progress {
+  border-radius: 6px;
+  background-color: var(--border);
+}
+
+.progress-bar { background-color: var(--accent); }
+
+/* ── Images ─────────────────────────────────────────────────────────────── */
+img { transition: opacity 0.2s; }
+img[src=""] { display: none; }
+
+/* ── Empty state ────────────────────────────────────────────────────────── */
+.empty-state {
+  text-align: center;
+  padding: 2rem 1rem;
+  color: var(--muted);
+  background-color: var(--surface-sunken);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.empty-state i {
+  font-size: 2rem;
+  display: block;
+  margin-bottom: 0.5rem;
+  opacity: 0.55;
+}
+
+/* ── Alerts ─────────────────────────────────────────────────────────────── */
+.alert { border-radius: 10px; }
+
+/* ── Badges ─────────────────────────────────────────────────────────────── */
+.badge { font-weight: 500; }
+
+/* ── Utilities ──────────────────────────────────────────────────────────── */
+.text-accent { color: var(--accent) !important; }
+
+/* ── Team page ──────────────────────────────────────────────────────────── */
+.team-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  transition: transform 0.15s, box-shadow 0.2s, border-color 0.15s;
+}
+.team-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  box-shadow: var(--shadow-md) !important;
+}
+.team-card .team-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0 0 0.3rem;
+  letter-spacing: -0.005em;
+}
+.team-card .team-role {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  margin-bottom: 0.75rem;
+}
+.team-card .team-bio {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.team-card-coord {
+  border-color: var(--accent);
+  background: linear-gradient(180deg, var(--accent-soft), transparent 70%);
+}
+
+.affiliation h6 {
+  color: var(--muted);
+}
+.affiliation p {
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+
+/* ── Footer ─────────────────────────────────────────────────────────────── */
+.site-footer {
+  font-size: 0.8rem;
+  color: var(--muted-soft);
+  border-top: 1px solid var(--border);
+}
+
+.site-footer .footer-credit {
+  font-size: 0.7rem;
+  color: var(--muted-soft);
+  opacity: 0.7;
+  margin-top: 0.25rem;
+}
+
+/* ── Metric table (stats page) ──────────────────────────────────────────── */
+.metric-table th {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  border-bottom: 2px solid var(--border);
+}
+
+.metric-table td {
+  font-size: 0.9rem;
+  border-bottom: 1px solid var(--border-soft);
+  padding: 0.6rem 0.75rem;
+}
+
+.metric-table tr:last-child td {
+  font-weight: 600;
+  border-top: 2px solid var(--border);
+  border-bottom: none;
+}
+
+.metric-table td.metric-high   { color: #15803d !important; background-color: #f0fdf4 !important; }
+.metric-table td.metric-medium { color: #92400e !important; background-color: #fffbeb !important; }
+.metric-table td.metric-low    { color: #b91c1c !important; background-color: #fef2f2 !important; }
+
+/* ── Segmented pill tabs ────────────────────────────────────────────────── */
+.nav-segmented {
+  background-color: var(--surface-sunken);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 4px;
+  display: inline-flex;
+  gap: 2px;
+}
+
+.nav-segmented .nav-item { list-style: none; }
+
+.nav-segmented .nav-link {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: 0.45rem 0.95rem;
+  border-radius: 7px;
+  transition: background-color 0.15s, color 0.15s;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.nav-segmented .nav-link:hover {
+  color: var(--ink-soft);
+}
+
+.nav-segmented .nav-link.active {
+  background-color: var(--surface);
+  color: var(--accent);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
+/* ── Reveal-on-scroll ───────────────────────────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .card, .stat-card, .btn-accent, .btn-outline-accent { transition: none; }
+}

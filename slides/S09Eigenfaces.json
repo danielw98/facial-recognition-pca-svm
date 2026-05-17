@@ -1,0 +1,65 @@
+{
+  "slides": [
+    {
+      "loop": false,
+      "auto_next": false,
+      "playback_rate": 1.0,
+      "reversed_playback_rate": 1.0,
+      "notes": "",
+      "dedent_notes": true,
+      "skip_animations": false,
+      "src": null,
+      "type": "video",
+      "direction": "horizontal",
+      "file": "slides\\files\\S09Eigenfaces\\f74c118d66d09b41a5ea929c5fdbba823e434e2156f8b3768ca60d921b58b31f.mp4",
+      "rev_file": "slides\\files\\S09Eigenfaces\\f74c118d66d09b41a5ea929c5fdbba823e434e2156f8b3768ca60d921b58b31f.mp4"
+    },
+    {
+      "loop": false,
+      "auto_next": false,
+      "playback_rate": 1.0,
+      "reversed_playback_rate": 1.0,
+      "notes": "",
+      "dedent_notes": true,
+      "skip_animations": false,
+      "src": null,
+      "type": "video",
+      "direction": "horizontal",
+      "file": "slides\\files\\S09Eigenfaces\\c6ff54495006174cb013fd12b7c440f8c725530ed41970a85bd8e6a932c9bffb.mp4",
+      "rev_file": "slides\\files\\S09Eigenfaces\\c6ff54495006174cb013fd12b7c440f8c725530ed41970a85bd8e6a932c9bffb.mp4"
+    },
+    {
+      "loop": false,
+      "auto_next": false,
+      "playback_rate": 1.0,
+      "reversed_playback_rate": 1.0,
+      "notes": "",
+      "dedent_notes": true,
+      "skip_animations": false,
+      "src": null,
+      "type": "video",
+      "direction": "horizontal",
+      "file": "slides\\files\\S09Eigenfaces\\b90b609c6d5fc88f6498d9b2a3c16aa7975ffd650bcb26f8874a0c9be8d22971.mp4",
+      "rev_file": "slides\\files\\S09Eigenfaces\\b90b609c6d5fc88f6498d9b2a3c16aa7975ffd650bcb26f8874a0c9be8d22971.mp4"
+    },
+    {
+      "loop": false,
+      "auto_next": false,
+      "playback_rate": 1.0,
+      "reversed_playback_rate": 1.0,
+      "notes": "",
+      "dedent_notes": true,
+      "skip_animations": false,
+      "src": null,
+      "type": "video",
+      "direction": "horizontal",
+      "file": "slides\\files\\S09Eigenfaces\\79a82db2b88abf274ef07310a5a0bb05769c1d5f213df75ca55f2027843c9ec2.mp4",
+      "rev_file": "slides\\files\\S09Eigenfaces\\79a82db2b88abf274ef07310a5a0bb05769c1d5f213df75ca55f2027843c9ec2.mp4"
+    }
+  ],
+  "resolution": [
+    1920,
+    1080
+  ],
+  "background_color": "#f6f2ea"
+}

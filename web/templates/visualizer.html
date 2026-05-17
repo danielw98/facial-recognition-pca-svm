@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+{% block title %}Vizualizator Eigenfaces{% endblock %}
+
+{% block content %}
+<div class="reveal mb-1">
+  <h1 class="mb-1"><i class="bi bi-sliders text-accent"></i> Vizualizator Eigenfaces</h1>
+  <p class="text-muted mb-4">
+    Compune o fata ca o combinatie liniara de eigenfaces ajustand coeficientii \(\alpha_i\).
+  </p>
+</div>
+
+<!-- Math formula -->
+<div class="card border-0 shadow-sm mb-4 reveal">
+  <div class="card-body py-3">
+    \[
+      \mathbf{f} \approx \underbrace{\boldsymbol{\mu}}_{\text{fata medie}}
+        + \sum_{i=1}^{k} \underbrace{\alpha_i}_{\text{slider}}
+          \underbrace{\mathbf{u}_i}_{\text{eigenface } i}
+    \]
+    <p class="text-muted small text-center mb-0 mt-2">
+      Fiecare slider controleaza coeficientul \(\alpha_i\) al componentei principale \(i\).
+      Canvas-ul afiseaza rezultatul in timp real.
+    </p>
+  </div>
+</div>
+
+<!-- Skeleton shown until data arrives -->
+<div id="viz-loading" class="row g-4">
+  <div class="col-lg-6">
+    <div class="card border-0 shadow-sm mb-3">
+      <div class="card-body">
+        <div class="viz-skel viz-skel-canvas"></div>
+      </div>
+    </div>
+    <div class="card border-0 shadow-sm">
+      <div class="card-body py-3">
+        <div class="viz-skel viz-skel-line" style="width:60%"></div>
+        <div class="viz-skel viz-skel-line" style="height:10px"></div>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="card border-0 shadow-sm mb-3">
+      <div class="card-body py-3">
+        <div class="viz-skel viz-skel-line" style="width:30%"></div>
+        <div class="viz-skel viz-skel-line" style="width:80%; height:36px"></div>
+      </div>
+    </div>
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <div class="viz-skel viz-skel-slider"></div>
+        <div class="viz-skel viz-skel-slider"></div>
+        <div class="viz-skel viz-skel-slider"></div>
+        <div class="viz-skel viz-skel-slider"></div>
+        <div class="viz-skel viz-skel-slider"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="viz-error" class="alert alert-danger" style="display:none"></div>
+
+<div id="viz-controls" style="display:none">
+  <div class="row g-4">
+
+    <!-- Left column: canvas + variance bar -->
+    <div class="col-lg-6">
+      <div class="card border-0 shadow-sm mb-3">
+        <div class="card-body text-center">
+          <h6 class="mb-3">Fata Reconstruita</h6>
+          <canvas id="main-canvas"></canvas>
+        </div>
+      </div>
+
+      <div class="card border-0 shadow-sm">
+        <div class="card-body py-3">
+          <div class="d-flex justify-content-between align-items-center mb-1">
+            <span class="small text-muted">Varianta capturata de componentele active</span>
+            <span class="fw-bold small" id="variance-pct">0.0%</span>
+          </div>
+          <div class="progress" style="height:10px">
+            <div id="variance-bar" class="progress-bar" role="progressbar" style="width:0%"></div>
+          </div>
+          <p class="text-muted mt-2 mb-0" style="font-size:0.75rem">
+            O componenta este considerata "activa" cand sliderul sau nu e la zero.
+            La k=150 componente se captureaza &gt;95% din varianta totala.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right column: controls + sliders -->
+    <div class="col-lg-6">
+      <div class="card border-0 shadow-sm mb-3">
+        <div class="card-body py-3">
+          <h6 class="mb-3">Controale</h6>
+          <div class="viz-controls-row mb-3">
+            <select id="person-select" class="form-select form-select-sm" style="max-width:220px">
+              <option value="">-- Alege persoana --</option>
+            </select>
+            <button id="btn-reset"  class="btn btn-outline-accent btn-sm">
+              <i class="bi bi-arrow-counterclockwise"></i> Fata medie
+            </button>
+            <button id="btn-random" class="btn btn-outline-accent btn-sm">
+              <i class="bi bi-shuffle"></i> Aleator
+            </button>
+            <button id="btn-animate" class="btn btn-accent btn-sm" data-state="idle">
+              <span class="lbl-play"><i class="bi bi-play-fill ico-play"></i> Animeaza</span>
+              <span class="lbl-stop"><i class="bi bi-pause-fill ico-stop"></i> Opreste</span>
+            </button>
+          </div>
+          <p class="text-muted mb-0" style="font-size:0.8rem">
+            <strong>Alege persoana</strong> pentru a incarca coeficientii reali din dataset.
+            <strong>Animatia</strong> adauga un eigenface pe rand, aratand cum se construieste fata.
+          </p>
+        </div>
+      </div>
+
+      <div class="card border-0 shadow-sm">
+        <div class="card-body">
+          <h6 class="mb-3">Coeficienti \(\alpha_i\) per eigenface</h6>
+          <div id="slider-container"></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /row -->
+</div><!-- /viz-controls -->
+
+<div class="card border-0 surface-muted mt-4 reveal">
+  <div class="card-body">
+    <h6><i class="bi bi-lightbulb text-accent"></i> De ce functioneaza?</h6>
+    <p class="mb-0 small text-muted">
+      <em>Eigenfaces</em> sunt directiile de varianta maxima ale setului de imagini
+      de antrenare (vectorii proprii ai matricei de covarianta). Formeaza o baza
+      ortogonala: orice imagine de fata se aproximeaza ca o combinatie liniara
+      a lor. Cu cat folosim mai multe componente, cu atat aproximarea e mai fidela.
+      Clasificatorul SVM lucreaza direct cu coeficientii \(\alpha_i\),
+      nu cu pixelii bruti: dimensionalitate redusa de la 1850 la 150.
+    </p>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/visualizer.css') }}">
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/eigenface-renderer.js') }}"></script>
+<script src="{{ url_for('static', filename='js/slider-panel.js') }}"></script>
+<script src="{{ url_for('static', filename='js/visualizer.js') }}"></script>
+{% endblock %}

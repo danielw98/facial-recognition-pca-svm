@@ -1,0 +1,23 @@
+{
+  "slides": [
+    {
+      "loop": false,
+      "auto_next": false,
+      "playback_rate": 1.0,
+      "reversed_playback_rate": 1.0,
+      "notes": "",
+      "dedent_notes": true,
+      "skip_animations": false,
+      "src": null,
+      "type": "video",
+      "direction": "horizontal",
+      "file": "slides\\files\\S15Confuzie\\e29ae1d9dfd58a85fdb22abc600a026566c1d4316b2b059321633b8dc4988d9f.mp4",
+      "rev_file": "slides\\files\\S15Confuzie\\e29ae1d9dfd58a85fdb22abc600a026566c1d4316b2b059321633b8dc4988d9f.mp4"
+    }
+  ],
+  "resolution": [
+    1920,
+    1080
+  ],
+  "background_color": "#f6f2ea"
+}

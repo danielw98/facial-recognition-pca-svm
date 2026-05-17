@@ -1,0 +1,277 @@
+{% extends "base.html" %}
+{% block title %}Metrici Model{% endblock %}
+
+{% block content %}
+<div class="d-flex align-items-start justify-content-between mb-1 flex-wrap gap-2 reveal">
+  <div>
+    <h1 class="mb-1"><i class="bi bi-bar-chart-line text-accent"></i> Performanta Modelului</h1>
+    <p class="text-muted mb-0">PCA (150 componente, whitened) + SVM (kernel RBF)</p>
+  </div>
+  {% if meta %}
+  <div class="d-inline-flex align-items-center gap-2"
+       style="background: var(--accent-tint); color: var(--accent-strong);
+              padding: 0.5rem 0.9rem; border-radius: 10px; border: 1px solid rgba(13,148,136,0.2);">
+    <i class="bi bi-bullseye"></i>
+    <strong class="fs-5">{{ "%.2f"|format(meta.accuracy * 100) }}%</strong>
+    <span class="small text-muted">pe {{ meta.n_test }} imagini de test</span>
+  </div>
+  {% endif %}
+</div>
+
+<hr class="mb-4">
+
+<!-- Segmented pill tabs -->
+<ul class="nav nav-segmented mb-4" id="metricsTabs" role="tablist">
+  <li class="nav-item" role="presentation">
+    <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-overview" type="button">
+      <i class="bi bi-grid"></i> Vedere de ansamblu
+    </button>
+  </li>
+  <li class="nav-item" role="presentation">
+    <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-perclass" type="button">
+      <i class="bi bi-person-lines-fill"></i> Per persoana
+    </button>
+  </li>
+  <li class="nav-item" role="presentation">
+    <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-pca" type="button">
+      <i class="bi bi-diagram-2"></i> Analiza PCA
+    </button>
+  </li>
+</ul>
+
+<div class="tab-content" id="metricsTabsContent">
+
+  <!-- ── Tab 1: Overview ── -->
+  <div class="tab-pane fade show active" id="tab-overview" role="tabpanel">
+    <div class="row g-4">
+      <div class="col-12">
+        <div class="card border-0 shadow-sm reveal">
+          <div class="card-body">
+            <h5 class="card-title">Matricea de Confuzie</h5>
+            <p class="text-muted small mb-3">
+              Randul \(i\), coloana \(j\): numarul de imagini din clasa \(i\) clasificate ca \(j\).
+            </p>
+            <div class="text-center">
+              <img src="{{ url_for('static', filename='generated/confusion_matrix.png') }}"
+                   class="img-fluid rounded" style="max-width:600px"
+                   alt="Confusion matrix"
+                   onerror="this.outerHTML='<div class=&quot;empty-state&quot;><i class=&quot;bi bi-graph-up&quot;></i>Imaginea lipseste. Ruleaza <code>python train.py</code>.</div>'">
+            </div>
+            <p class="text-muted small text-center mt-3 mb-0">
+              <strong>Diagonala principala</strong> contine predictiile corecte. Idealul
+              este ca toata masa sa fie concentrata acolo.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12">
+        <div class="card border-0 shadow-sm reveal" style="border-left: 3px solid var(--accent) !important;">
+          <div class="card-body">
+            <h5 class="card-title"><i class="bi bi-graph-up-arrow text-accent"></i> SVM vs Eigenfaces clasic</h5>
+            <p class="text-muted small mb-2">
+              Aceeasi impartire train/test, 150 componente PCA:
+            </p>
+            <ul class="small mb-2">
+              <li><strong>SVM RBF</strong>: 87,3% acuratete</li>
+              <li><strong>Nearest centroid</strong> (Turk-Pentland clasic, fara whitening): 64,3%</li>
+              <li><strong>Nearest centroid + whitening</strong>: <strong>88,5%</strong> (usor peste SVM)</li>
+              <li><strong>1-NN euclidian</strong>: ~74%</li>
+            </ul>
+            <p class="text-muted small mb-0">
+              Pe acest dataset, factorul critic este <strong>whitening-ul</strong>, nu alegerea
+              clasificatorului. Cand componentele PCA sunt normalizate la varianta unitara,
+              ipoteza implicita a metodei nearest centroid (clase aproximativ sferice) este
+              satisfacuta, iar avantajul SVM se diminueaza.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="card border-0 shadow-sm h-100 reveal">
+          <div class="card-body">
+            <h5 class="card-title">Distributia claselor</h5>
+            <p class="text-muted small mb-3">
+              Dezechilibru puternic: George W. Bush are de ~7x mai multe imagini
+              decat Ariel Sharon. Compensat cu <code>class_weight='balanced'</code>.
+            </p>
+            <img src="{{ url_for('static', filename='generated/class_distribution.png') }}"
+                 class="img-fluid rounded" alt="Class distribution"
+                 onerror="this.outerHTML='<div class=&quot;empty-state&quot;><i class=&quot;bi bi-graph-up&quot;></i>Imaginea lipseste.</div>'">
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="card border-0 shadow-sm h-100 reveal">
+          <div class="card-body">
+            <h5 class="card-title">Acuratete per persoana</h5>
+            <p class="text-muted small mb-3">
+              Clasele cu mai putine imagini tind sa aiba acuratete mai mica.
+            </p>
+            <img src="{{ url_for('static', filename='generated/accuracy_per_class.png') }}"
+                 class="img-fluid rounded" alt="Accuracy per class"
+                 onerror="this.outerHTML='<div class=&quot;empty-state&quot;><i class=&quot;bi bi-graph-up&quot;></i>Imaginea lipseste.</div>'">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Tab 2: Per-class metrics ── -->
+  <div class="tab-pane fade" id="tab-perclass" role="tabpanel">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title mb-1">Raport de clasificare</h5>
+        <p class="text-muted small mb-3">
+          Celulele sunt colorate:
+          <span class="badge bg-success">verde</span> = &ge; 0.85,
+          <span class="badge bg-warning text-dark">galben</span> = 0.65 - 0.85,
+          <span class="badge bg-danger">rosu</span> = &lt; 0.65.
+          Linia finala = medie ponderata.
+        </p>
+
+        <div class="card surface-muted border-0 mb-4">
+          <div class="card-body py-3">
+            <h6 class="mb-3">Cum se citesc metricile</h6>
+            <div class="row g-3 align-items-center">
+              <div class="col-md-5 text-center">
+                <img src="{{ url_for('static', filename='generated/confusion_schematic.png') }}"
+                     class="img-fluid rounded" style="max-height: 200px"
+                     alt="TP/FN/FP/TN quadrants"
+                     onerror="this.style.display='none'">
+                <p class="text-muted small mt-2 mb-0">
+                  Cele patru cadrane pentru o clasa fixata \(c\).
+                </p>
+              </div>
+              <div class="col-md-7 small text-muted">
+                <p class="mb-1"><strong>Precizie:</strong>
+                  din pozele etichetate ca \(X\), cate sunt chiar \(X\).
+                  \(P = \dfrac{\text{TP}}{\text{TP} + \text{FP}}\).</p>
+                <p class="mb-1"><strong>Recall:</strong>
+                  din toate pozele care sunt chiar \(X\), cate le-a gasit modelul.
+                  \(R = \dfrac{\text{TP}}{\text{TP} + \text{FN}}\).</p>
+                <p class="mb-1"><strong>F1-score:</strong>
+                  media armonica: \(F_1 = \dfrac{2 P R}{P + R}\).</p>
+                <p class="mb-0"><strong>Support:</strong>
+                  numarul de exemple per clasa in setul de test.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {% if report_data %}
+        <div class="table-responsive">
+          <table class="table metric-table align-middle mb-0">
+            <thead>
+              <tr>
+                <th>Persoana</th>
+                <th class="text-end">Precizie</th>
+                <th class="text-end">Recall</th>
+                <th class="text-end">F1-score</th>
+                <th class="text-end">Support</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for name, row in report_data.items() %}
+              {% if name != 'weighted avg' %}
+              <tr>
+                <td class="fw-medium">{{ name }}</td>
+                <td class="text-end {{ 'metric-high' if row.precision >= 0.85 else ('metric-medium' if row.precision >= 0.65 else 'metric-low') }}">
+                  {{ "%.2f"|format(row.precision) }}
+                </td>
+                <td class="text-end {{ 'metric-high' if row.recall >= 0.85 else ('metric-medium' if row.recall >= 0.65 else 'metric-low') }}">
+                  {{ "%.2f"|format(row.recall) }}
+                </td>
+                <td class="text-end {{ 'metric-high' if row.f1 >= 0.85 else ('metric-medium' if row.f1 >= 0.65 else 'metric-low') }}">
+                  {{ "%.2f"|format(row.f1) }}
+                </td>
+                <td class="text-end text-muted">{{ row.support }}</td>
+              </tr>
+              {% endif %}
+              {% endfor %}
+              {% if 'weighted avg' in report_data %}
+              {% set wa = report_data['weighted avg'] %}
+              <tr class="table-light">
+                <td class="fw-bold">Medie ponderata</td>
+                <td class="text-end fw-bold">{{ "%.2f"|format(wa.precision) }}</td>
+                <td class="text-end fw-bold">{{ "%.2f"|format(wa.recall) }}</td>
+                <td class="text-end fw-bold">{{ "%.2f"|format(wa.f1) }}</td>
+                <td class="text-end text-muted fw-bold">{{ wa.support }}</td>
+              </tr>
+              {% endif %}
+            </tbody>
+          </table>
+        </div>
+        {% elif report %}
+        <pre>{{ report }}</pre>
+        {% else %}
+        <div class="empty-state">
+          <i class="bi bi-table"></i>
+          Ruleaza <code>python train.py</code> pentru a genera metricile.
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Tab 3: PCA Analysis ── -->
+  <div class="tab-pane fade" id="tab-pca" role="tabpanel">
+    <div class="row g-4">
+      <div class="col-lg-6">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-body">
+            <h5 class="card-title">Scree Plot: Varianta Explicata</h5>
+            <p class="text-muted small mb-3">
+              Cat din varianta totala captureaza primele \(k\) componente.
+              Linia rosie marcheaza pragul de 95%.
+            </p>
+            <img src="{{ url_for('static', filename='generated/scree_plot.png') }}"
+                 class="img-fluid rounded" alt="Scree plot"
+                 onerror="this.outerHTML='<div class=&quot;empty-state&quot;><i class=&quot;bi bi-graph-up&quot;></i>Imaginea lipseste.</div>'">
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-body">
+            <h5 class="card-title">Eroare de reconstructie vs numarul de componente (k)</h5>
+            <p class="text-muted small mb-3">
+              Aici <strong>\(k\) reprezinta numarul de componente PCA</strong> folosite la
+              reconstructie. <strong>Eroarea medie patratica (Mean Squared Error, MSE)</strong>
+              scade pe masura ce adaugam componente.
+              Complementar scree plot-ului: perspectiva din unghiul erorii.
+            </p>
+            <img src="{{ url_for('static', filename='generated/reconstruction_error.png') }}"
+                 class="img-fluid rounded" alt="Reconstruction error"
+                 onerror="this.outerHTML='<div class=&quot;empty-state&quot;><i class=&quot;bi bi-graph-up&quot;></i>Imaginea lipseste.</div>'">
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12">
+        <div class="card border-0 shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">Proiectie PCA 2D</h5>
+            <p class="text-muted small mb-3">
+              Fiecare punct este o imagine proiectata pe primele doua componente principale
+              \((z_1, z_2)\). Separabilitatea partiala vizibila aici sugereaza ca, pentru
+              numarul intreg de 150 de componente, atat SVM cat si clasificatori simpli pe
+              distanta euclidiana (cu whitening) ajung la separare buna.
+            </p>
+            <div class="text-center">
+              <img src="{{ url_for('static', filename='generated/pca_scatter.png') }}"
+                   class="img-fluid rounded" style="max-width:600px"
+                   alt="PCA 2D scatter"
+                   onerror="this.outerHTML='<div class=&quot;empty-state&quot;><i class=&quot;bi bi-graph-up&quot;></i>Imaginea lipseste.</div>'">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /tab-content -->
+{% endblock %}

@@ -1,0 +1,65 @@
+{
+  "slides": [
+    {
+      "loop": false,
+      "auto_next": false,
+      "playback_rate": 1.0,
+      "reversed_playback_rate": 1.0,
+      "notes": "",
+      "dedent_notes": true,
+      "skip_animations": false,
+      "src": null,
+      "type": "video",
+      "direction": "horizontal",
+      "file": "slides\\files\\S11SVM\\a5f551beabb0c1970722e91d2bc804786d0ef81f3f0096b781b5b53b15c2f22b.mp4",
+      "rev_file": "slides\\files\\S11SVM\\a5f551beabb0c1970722e91d2bc804786d0ef81f3f0096b781b5b53b15c2f22b_reversed.mp4"
+    },
+    {
+      "loop": false,
+      "auto_next": false,
+      "playback_rate": 1.0,
+      "reversed_playback_rate": 1.0,
+      "notes": "",
+      "dedent_notes": true,
+      "skip_animations": false,
+      "src": null,
+      "type": "video",
+      "direction": "horizontal",
+      "file": "slides\\files\\S11SVM\\df7457ed8eddf5ea673fe590c3c21e5ccad6b1ea8bd1c9d39122623f6ff89500.mp4",
+      "rev_file": "slides\\files\\S11SVM\\df7457ed8eddf5ea673fe590c3c21e5ccad6b1ea8bd1c9d39122623f6ff89500.mp4"
+    },
+    {
+      "loop": false,
+      "auto_next": false,
+      "playback_rate": 1.0,
+      "reversed_playback_rate": 1.0,
+      "notes": "",
+      "dedent_notes": true,
+      "skip_animations": false,
+      "src": null,
+      "type": "video",
+      "direction": "horizontal",
+      "file": "slides\\files\\S11SVM\\f821601dedacebe5dcb11fd0bfdb7d3133a21c0072b1fc832badaaae1e91dc5f.mp4",
+      "rev_file": "slides\\files\\S11SVM\\f821601dedacebe5dcb11fd0bfdb7d3133a21c0072b1fc832badaaae1e91dc5f.mp4"
+    },
+    {
+      "loop": false,
+      "auto_next": false,
+      "playback_rate": 1.0,
+      "reversed_playback_rate": 1.0,
+      "notes": "",
+      "dedent_notes": true,
+      "skip_animations": false,
+      "src": null,
+      "type": "video",
+      "direction": "horizontal",
+      "file": "slides\\files\\S11SVM\\148214ae40bf5403998f00761f9f25ff0fb3bfc4595fcc738bb1f153c90dba3e.mp4",
+      "rev_file": "slides\\files\\S11SVM\\148214ae40bf5403998f00761f9f25ff0fb3bfc4595fcc738bb1f153c90dba3e.mp4"
+    }
+  ],
+  "resolution": [
+    1920,
+    1080
+  ],
+  "background_color": "#f6f2ea"
+}

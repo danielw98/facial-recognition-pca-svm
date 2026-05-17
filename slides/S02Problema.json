@@ -1,0 +1,79 @@
+{
+  "slides": [
+    {
+      "loop": false,
+      "auto_next": false,
+      "playback_rate": 1.0,
+      "reversed_playback_rate": 1.0,
+      "notes": "",
+      "dedent_notes": true,
+      "skip_animations": false,
+      "src": null,
+      "type": "video",
+      "direction": "horizontal",
+      "file": "slides\\files\\S02Problema\\448472d3588fdfc918becf30de6b299da5f47e6b14195fc169701f43564bd73f.mp4",
+      "rev_file": "slides\\files\\S02Problema\\448472d3588fdfc918becf30de6b299da5f47e6b14195fc169701f43564bd73f.mp4"
+    },
+    {
+      "loop": false,
+      "auto_next": false,
+      "playback_rate": 1.0,
+      "reversed_playback_rate": 1.0,
+      "notes": "",
+      "dedent_notes": true,
+      "skip_animations": false,
+      "src": null,
+      "type": "video",
+      "direction": "horizontal",
+      "file": "slides\\files\\S02Problema\\71cbf29afdabcdd3b6b88afc9f37add6c57f9a133b491395d1839ed8af371ece.mp4",
+      "rev_file": "slides\\files\\S02Problema\\71cbf29afdabcdd3b6b88afc9f37add6c57f9a133b491395d1839ed8af371ece.mp4"
+    },
+    {
+      "loop": false,
+      "auto_next": false,
+      "playback_rate": 1.0,
+      "reversed_playback_rate": 1.0,
+      "notes": "",
+      "dedent_notes": true,
+      "skip_animations": false,
+      "src": null,
+      "type": "video",
+      "direction": "horizontal",
+      "file": "slides\\files\\S02Problema\\affa5711076a3de5bd2dd6741b54c5b65303c8cdf196b0d25023e7dabd0ad3b8.mp4",
+      "rev_file": "slides\\files\\S02Problema\\affa5711076a3de5bd2dd6741b54c5b65303c8cdf196b0d25023e7dabd0ad3b8.mp4"
+    },
+    {
+      "loop": false,
+      "auto_next": false,
+      "playback_rate": 1.0,
+      "reversed_playback_rate": 1.0,
+      "notes": "",
+      "dedent_notes": true,
+      "skip_animations": false,
+      "src": null,
+      "type": "video",
+      "direction": "horizontal",
+      "file": "slides\\files\\S02Problema\\a5199596b7d80ef405b0b26f22a5e8035f72a78238a4c984d4b967b6978dd36f.mp4",
+      "rev_file": "slides\\files\\S02Problema\\a5199596b7d80ef405b0b26f22a5e8035f72a78238a4c984d4b967b6978dd36f.mp4"
+    },
+    {
+      "loop": false,
+      "auto_next": false,
+      "playback_rate": 1.0,
+      "reversed_playback_rate": 1.0,
+      "notes": "",
+      "dedent_notes": true,
+      "skip_animations": false,
+      "src": null,
+      "type": "video",
+      "direction": "horizontal",
+      "file": "slides\\files\\S02Problema\\c5604e0f6d5c22f48b755f3c66c46045ba09a4ac7a05847b0e40c5e796f5e3a5.mp4",
+      "rev_file": "slides\\files\\S02Problema\\c5604e0f6d5c22f48b755f3c66c46045ba09a4ac7a05847b0e40c5e796f5e3a5.mp4"
+    }
+  ],
+  "resolution": [
+    854,
+    480
+  ],
+  "background_color": "#f6f2ea"
+}

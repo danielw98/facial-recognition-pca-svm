@@ -1,0 +1,121 @@
+{
+  "slides": [
+    {
+      "loop": false,
+      "auto_next": false,
+      "playback_rate": 1.0,
+      "reversed_playback_rate": 1.0,
+      "notes": "",
+      "dedent_notes": true,
+      "skip_animations": false,
+      "src": null,
+      "type": "video",
+      "direction": "horizontal",
+      "file": "slides\\files\\S17Concluzie\\c3659c071279f811aed2ebe380dd6fbaeed32eab5e42a4b8cdc97ad0ba6c27c2.mp4",
+      "rev_file": "slides\\files\\S17Concluzie\\c3659c071279f811aed2ebe380dd6fbaeed32eab5e42a4b8cdc97ad0ba6c27c2.mp4"
+    },
+    {
+      "loop": false,
+      "auto_next": false,
+      "playback_rate": 1.0,
+      "reversed_playback_rate": 1.0,
+      "notes": "",
+      "dedent_notes": true,
+      "skip_animations": false,
+      "src": null,
+      "type": "video",
+      "direction": "horizontal",
+      "file": "slides\\files\\S17Concluzie\\57bbeff8db24535239ff902aad298c048dbae6861455f49f7c2146ce6420c70e.mp4",
+      "rev_file": "slides\\files\\S17Concluzie\\57bbeff8db24535239ff902aad298c048dbae6861455f49f7c2146ce6420c70e.mp4"
+    },
+    {
+      "loop": false,
+      "auto_next": false,
+      "playback_rate": 1.0,
+      "reversed_playback_rate": 1.0,
+      "notes": "",
+      "dedent_notes": true,
+      "skip_animations": false,
+      "src": null,
+      "type": "video",
+      "direction": "horizontal",
+      "file": "slides\\files\\S17Concluzie\\c310f58658552f8d761a9e55f768bae11df0c34eea6dddaf6b9ab3bc31328ed3.mp4",
+      "rev_file": "slides\\files\\S17Concluzie\\c310f58658552f8d761a9e55f768bae11df0c34eea6dddaf6b9ab3bc31328ed3.mp4"
+    },
+    {
+      "loop": false,
+      "auto_next": false,
+      "playback_rate": 1.0,
+      "reversed_playback_rate": 1.0,
+      "notes": "",
+      "dedent_notes": true,
+      "skip_animations": false,
+      "src": null,
+      "type": "video",
+      "direction": "horizontal",
+      "file": "slides\\files\\S17Concluzie\\5e1c93198bdbbff347584d2b6b7ab20162d7e2c224ca7bcd1b614feb9d391fa5.mp4",
+      "rev_file": "slides\\files\\S17Concluzie\\5e1c93198bdbbff347584d2b6b7ab20162d7e2c224ca7bcd1b614feb9d391fa5.mp4"
+    },
+    {
+      "loop": false,
+      "auto_next": false,
+      "playback_rate": 1.0,
+      "reversed_playback_rate": 1.0,
+      "notes": "",
+      "dedent_notes": true,
+      "skip_animations": false,
+      "src": null,
+      "type": "video",
+      "direction": "horizontal",
+      "file": "slides\\files\\S17Concluzie\\9552abcae6dde3c1839c1a8299a090cf5a642ddd65114d9ea09db819a56bcaa3.mp4",
+      "rev_file": "slides\\files\\S17Concluzie\\9552abcae6dde3c1839c1a8299a090cf5a642ddd65114d9ea09db819a56bcaa3.mp4"
+    },
+    {
+      "loop": false,
+      "auto_next": false,
+      "playback_rate": 1.0,
+      "reversed_playback_rate": 1.0,
+      "notes": "",
+      "dedent_notes": true,
+      "skip_animations": false,
+      "src": null,
+      "type": "video",
+      "direction": "horizontal",
+      "file": "slides\\files\\S17Concluzie\\6e25bfa6913fccdf0b439b2c44e0280dd9b5c157a29e3eec80c1b66c9f63de2d.mp4",
+      "rev_file": "slides\\files\\S17Concluzie\\6e25bfa6913fccdf0b439b2c44e0280dd9b5c157a29e3eec80c1b66c9f63de2d.mp4"
+    },
+    {
+      "loop": false,
+      "auto_next": false,
+      "playback_rate": 1.0,
+      "reversed_playback_rate": 1.0,
+      "notes": "",
+      "dedent_notes": true,
+      "skip_animations": false,
+      "src": null,
+      "type": "video",
+      "direction": "horizontal",
+      "file": "slides\\files\\S17Concluzie\\f25d04e2057594b30553817ae9489331b43f75b9b2a3bfdedfe7d558dad5a3c0.mp4",
+      "rev_file": "slides\\files\\S17Concluzie\\f25d04e2057594b30553817ae9489331b43f75b9b2a3bfdedfe7d558dad5a3c0.mp4"
+    },
+    {
+      "loop": false,
+      "auto_next": false,
+      "playback_rate": 1.0,
+      "reversed_playback_rate": 1.0,
+      "notes": "",
+      "dedent_notes": true,
+      "skip_animations": false,
+      "src": null,
+      "type": "video",
+      "direction": "horizontal",
+      "file": "slides\\files\\S17Concluzie\\8aaea06cdd3bf5de4dc0c49f6b2e0308183f322ef2457663c100ddc6f2dac97f.mp4",
+      "rev_file": "slides\\files\\S17Concluzie\\8aaea06cdd3bf5de4dc0c49f6b2e0308183f322ef2457663c100ddc6f2dac97f.mp4"
+    }
+  ],
+  "resolution": [
+    1920,
+    1080
+  ],
+  "background_color": "#f6f2ea"
+}

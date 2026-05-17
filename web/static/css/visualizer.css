@@ -1,0 +1,135 @@
+/* ── Visualizer page ─────────────────────────────────────────────────────── */
+
+/* Main canvas: actual 37x50 px, scaled up via CSS for crisp display */
+#main-canvas {
+  width: 222px;   /* 37 * 6 */
+  height: 300px;  /* 50 * 6 */
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  background: var(--ink);
+  display: block;
+  margin: 0 auto;
+}
+
+/* Error state */
+#viz-error {
+  text-align: center;
+  padding: 2rem;
+  color: #b91c1c;
+}
+
+/* Eigenface thumbnail canvases next to each slider */
+.eigenface-thumb {
+  width: 28px;    /* 37 * 0.75 */
+  height: 38px;   /* 50 * 0.75 */
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  flex-shrink: 0;
+  background: #1e293b;
+}
+
+/* Slider row: thumbnail + label + range + value */
+.slider-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.35rem 0;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.slider-row:last-child { border-bottom: none; }
+
+.slider-label {
+  display: flex;
+  flex-direction: column;
+  min-width: 52px;
+}
+
+.pc-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #374151;
+}
+
+.var-pct {
+  font-size: 0.7rem;
+  color: var(--muted-soft);
+}
+
+.slider-input {
+  flex: 1;
+  min-width: 0;
+  height: 4px;
+  accent-color: var(--accent);
+}
+
+.slider-value {
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  min-width: 34px;
+  text-align: right;
+}
+
+/* Scrollable slider container, height calibrated to match left column:
+   canvas(300) + variance card(~80) + gaps(~24) - controls card(~110) - card padding(~32) */
+#slider-container {
+  max-height: 340px;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+#variance-bar { transition: width 0.15s ease; }
+
+.viz-controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+/* Animate toggle: label/icon swap controlled by [data-state] */
+#btn-animate[data-state="running"] .ico-play,
+#btn-animate[data-state="running"] .lbl-play { display: none; }
+#btn-animate:not([data-state="running"]) .ico-stop,
+#btn-animate:not([data-state="running"]) .lbl-stop { display: none; }
+
+/* ── Skeleton loader ────────────────────────────────────────────────────── */
+@keyframes viz-shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+
+.viz-skel {
+  background: linear-gradient(90deg, #eef2f6 0%, #f8fafc 50%, #eef2f6 100%);
+  background-size: 800px 100%;
+  animation: viz-shimmer 1.4s infinite linear;
+  border-radius: var(--radius-sm);
+}
+
+.viz-skel-canvas {
+  width: 222px;
+  height: 300px;
+  margin: 0 auto;
+  border-radius: 10px;
+}
+
+.viz-skel-line {
+  height: 14px;
+  margin: 0.5rem 0;
+}
+
+.viz-skel-slider {
+  height: 40px;
+  margin-bottom: 0.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .viz-skel { animation: none; }
+}

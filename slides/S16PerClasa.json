@@ -1,0 +1,37 @@
+{
+  "slides": [
+    {
+      "loop": false,
+      "auto_next": false,
+      "playback_rate": 1.0,
+      "reversed_playback_rate": 1.0,
+      "notes": "",
+      "dedent_notes": true,
+      "skip_animations": false,
+      "src": null,
+      "type": "video",
+      "direction": "horizontal",
+      "file": "slides\\files\\S16PerClasa\\9c4f5982da95014007952c0ca63841efb02bea63af4eac31fc1667a1ca10e624.mp4",
+      "rev_file": "slides\\files\\S16PerClasa\\9c4f5982da95014007952c0ca63841efb02bea63af4eac31fc1667a1ca10e624.mp4"
+    },
+    {
+      "loop": false,
+      "auto_next": false,
+      "playback_rate": 1.0,
+      "reversed_playback_rate": 1.0,
+      "notes": "",
+      "dedent_notes": true,
+      "skip_animations": false,
+      "src": null,
+      "type": "video",
+      "direction": "horizontal",
+      "file": "slides\\files\\S16PerClasa\\d0deac388dc7654c7f45ed99bcf556b97446be8698d151772379a587a579d9fb.mp4",
+      "rev_file": "slides\\files\\S16PerClasa\\d0deac388dc7654c7f45ed99bcf556b97446be8698d151772379a587a579d9fb.mp4"
+    }
+  ],
+  "resolution": [
+    1920,
+    1080
+  ],
+  "background_color": "#f6f2ea"
+}

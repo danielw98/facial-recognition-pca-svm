@@ -1,0 +1,65 @@
+{
+  "slides": [
+    {
+      "loop": false,
+      "auto_next": false,
+      "playback_rate": 1.0,
+      "reversed_playback_rate": 1.0,
+      "notes": "",
+      "dedent_notes": true,
+      "skip_animations": false,
+      "src": null,
+      "type": "video",
+      "direction": "horizontal",
+      "file": "slides\\files\\S08PCALagrange\\273f5644e0d2db7ef7b16f3c04f2f9fec122cc247a04d0847f852c647571bc4e.mp4",
+      "rev_file": "slides\\files\\S08PCALagrange\\273f5644e0d2db7ef7b16f3c04f2f9fec122cc247a04d0847f852c647571bc4e.mp4"
+    },
+    {
+      "loop": false,
+      "auto_next": false,
+      "playback_rate": 1.0,
+      "reversed_playback_rate": 1.0,
+      "notes": "",
+      "dedent_notes": true,
+      "skip_animations": false,
+      "src": null,
+      "type": "video",
+      "direction": "horizontal",
+      "file": "slides\\files\\S08PCALagrange\\486c6c46bee275c0ca7f4cd35e6887307ac5d25197d4b71eebf12f658ded586e.mp4",
+      "rev_file": "slides\\files\\S08PCALagrange\\486c6c46bee275c0ca7f4cd35e6887307ac5d25197d4b71eebf12f658ded586e.mp4"
+    },
+    {
+      "loop": false,
+      "auto_next": false,
+      "playback_rate": 1.0,
+      "reversed_playback_rate": 1.0,
+      "notes": "",
+      "dedent_notes": true,
+      "skip_animations": false,
+      "src": null,
+      "type": "video",
+      "direction": "horizontal",
+      "file": "slides\\files\\S08PCALagrange\\ad59011ca5933a332a5e63a45d1e854eebb92f2c102faeb5b53d0bdc79ddd261.mp4",
+      "rev_file": "slides\\files\\S08PCALagrange\\ad59011ca5933a332a5e63a45d1e854eebb92f2c102faeb5b53d0bdc79ddd261.mp4"
+    },
+    {
+      "loop": false,
+      "auto_next": false,
+      "playback_rate": 1.0,
+      "reversed_playback_rate": 1.0,
+      "notes": "",
+      "dedent_notes": true,
+      "skip_animations": false,
+      "src": null,
+      "type": "video",
+      "direction": "horizontal",
+      "file": "slides\\files\\S08PCALagrange\\f996c3e3c281f82d4de5b3d3f783cc4af0f96448cb1582a271f569816799a00b.mp4",
+      "rev_file": "slides\\files\\S08PCALagrange\\f996c3e3c281f82d4de5b3d3f783cc4af0f96448cb1582a271f569816799a00b.mp4"
+    }
+  ],
+  "resolution": [
+    1920,
+    1080
+  ],
+  "background_color": "#f6f2ea"
+}

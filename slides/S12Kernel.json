@@ -1,0 +1,121 @@
+{
+  "slides": [
+    {
+      "loop": false,
+      "auto_next": false,
+      "playback_rate": 1.0,
+      "reversed_playback_rate": 1.0,
+      "notes": "",
+      "dedent_notes": true,
+      "skip_animations": false,
+      "src": null,
+      "type": "video",
+      "direction": "horizontal",
+      "file": "slides\\files\\S12Kernel\\d554c0cbbe36e25f387f608bc1af02064ed842c96f5a8030072aeb3d0775405b.mp4",
+      "rev_file": "slides\\files\\S12Kernel\\d554c0cbbe36e25f387f608bc1af02064ed842c96f5a8030072aeb3d0775405b.mp4"
+    },
+    {
+      "loop": false,
+      "auto_next": false,
+      "playback_rate": 1.0,
+      "reversed_playback_rate": 1.0,
+      "notes": "",
+      "dedent_notes": true,
+      "skip_animations": false,
+      "src": null,
+      "type": "video",
+      "direction": "horizontal",
+      "file": "slides\\files\\S12Kernel\\41349347e9d14679c7b96d1cf2fd5b4e8de46262bc20ed2ad2168c1bd61122d5.mp4",
+      "rev_file": "slides\\files\\S12Kernel\\41349347e9d14679c7b96d1cf2fd5b4e8de46262bc20ed2ad2168c1bd61122d5.mp4"
+    },
+    {
+      "loop": false,
+      "auto_next": false,
+      "playback_rate": 1.0,
+      "reversed_playback_rate": 1.0,
+      "notes": "",
+      "dedent_notes": true,
+      "skip_animations": false,
+      "src": null,
+      "type": "video",
+      "direction": "horizontal",
+      "file": "slides\\files\\S12Kernel\\0f5e0523738cecb8f4e8058a2b557cea3461dfcb38f36dc54faa1994c41a6c09.mp4",
+      "rev_file": "slides\\files\\S12Kernel\\0f5e0523738cecb8f4e8058a2b557cea3461dfcb38f36dc54faa1994c41a6c09.mp4"
+    },
+    {
+      "loop": false,
+      "auto_next": false,
+      "playback_rate": 1.0,
+      "reversed_playback_rate": 1.0,
+      "notes": "",
+      "dedent_notes": true,
+      "skip_animations": false,
+      "src": null,
+      "type": "video",
+      "direction": "horizontal",
+      "file": "slides\\files\\S12Kernel\\fb4ce2680307c198a80dcc197965837274908b18fbb18962151ccc1cf4203a54.mp4",
+      "rev_file": "slides\\files\\S12Kernel\\fb4ce2680307c198a80dcc197965837274908b18fbb18962151ccc1cf4203a54.mp4"
+    },
+    {
+      "loop": false,
+      "auto_next": false,
+      "playback_rate": 1.0,
+      "reversed_playback_rate": 1.0,
+      "notes": "",
+      "dedent_notes": true,
+      "skip_animations": false,
+      "src": null,
+      "type": "video",
+      "direction": "horizontal",
+      "file": "slides\\files\\S12Kernel\\392c2cd24738543af0caccd14f645e0789d060400d33d71b715c57cbebb8c1f9.mp4",
+      "rev_file": "slides\\files\\S12Kernel\\392c2cd24738543af0caccd14f645e0789d060400d33d71b715c57cbebb8c1f9.mp4"
+    },
+    {
+      "loop": false,
+      "auto_next": false,
+      "playback_rate": 1.0,
+      "reversed_playback_rate": 1.0,
+      "notes": "",
+      "dedent_notes": true,
+      "skip_animations": false,
+      "src": null,
+      "type": "video",
+      "direction": "horizontal",
+      "file": "slides\\files\\S12Kernel\\cae3b706c35ea24faa63bd974b93833aa1048bd66d413ec30f5e9278cf157788.mp4",
+      "rev_file": "slides\\files\\S12Kernel\\cae3b706c35ea24faa63bd974b93833aa1048bd66d413ec30f5e9278cf157788.mp4"
+    },
+    {
+      "loop": false,
+      "auto_next": false,
+      "playback_rate": 1.0,
+      "reversed_playback_rate": 1.0,
+      "notes": "",
+      "dedent_notes": true,
+      "skip_animations": false,
+      "src": null,
+      "type": "video",
+      "direction": "horizontal",
+      "file": "slides\\files\\S12Kernel\\58fd2370a6cffe5086289ef25d6801db13de1d32fd9216fbdff0bd5d54dbb315.mp4",
+      "rev_file": "slides\\files\\S12Kernel\\58fd2370a6cffe5086289ef25d6801db13de1d32fd9216fbdff0bd5d54dbb315.mp4"
+    },
+    {
+      "loop": false,
+      "auto_next": false,
+      "playback_rate": 1.0,
+      "reversed_playback_rate": 1.0,
+      "notes": "",
+      "dedent_notes": true,
+      "skip_animations": false,
+      "src": null,
+      "type": "video",
+      "direction": "horizontal",
+      "file": "slides\\files\\S12Kernel\\dcecbb1373164e77da35111c3e8361e2d35abafc0925b6a29da8366a99944e74.mp4",
+      "rev_file": "slides\\files\\S12Kernel\\dcecbb1373164e77da35111c3e8361e2d35abafc0925b6a29da8366a99944e74.mp4"
+    }
+  ],
+  "resolution": [
+    854,
+    480
+  ],
+  "background_color": "#f6f2ea"
+}

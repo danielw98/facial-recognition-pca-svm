@@ -1,0 +1,93 @@
+{
+  "slides": [
+    {
+      "loop": false,
+      "auto_next": false,
+      "playback_rate": 1.0,
+      "reversed_playback_rate": 1.0,
+      "notes": "",
+      "dedent_notes": true,
+      "skip_animations": false,
+      "src": null,
+      "type": "video",
+      "direction": "horizontal",
+      "file": "slides\\files\\S06FataMedie\\a1ef5393b8420a60dca788721b7075d861afef767b492e1bc7c620e62470cfd8.mp4",
+      "rev_file": "slides\\files\\S06FataMedie\\a1ef5393b8420a60dca788721b7075d861afef767b492e1bc7c620e62470cfd8_reversed.mp4"
+    },
+    {
+      "loop": false,
+      "auto_next": false,
+      "playback_rate": 1.0,
+      "reversed_playback_rate": 1.0,
+      "notes": "",
+      "dedent_notes": true,
+      "skip_animations": false,
+      "src": null,
+      "type": "video",
+      "direction": "horizontal",
+      "file": "slides\\files\\S06FataMedie\\a7195f09420d2fdc88d7504669e484caab2fb0780bf3cf70dcc402e2afc9603d.mp4",
+      "rev_file": "slides\\files\\S06FataMedie\\a7195f09420d2fdc88d7504669e484caab2fb0780bf3cf70dcc402e2afc9603d_reversed.mp4"
+    },
+    {
+      "loop": false,
+      "auto_next": false,
+      "playback_rate": 1.0,
+      "reversed_playback_rate": 1.0,
+      "notes": "",
+      "dedent_notes": true,
+      "skip_animations": false,
+      "src": null,
+      "type": "video",
+      "direction": "horizontal",
+      "file": "slides\\files\\S06FataMedie\\f38c57c2df39b6e48b40ce81c37ce189a5350084da5921e497fc30df53fc9c56.mp4",
+      "rev_file": "slides\\files\\S06FataMedie\\f38c57c2df39b6e48b40ce81c37ce189a5350084da5921e497fc30df53fc9c56_reversed.mp4"
+    },
+    {
+      "loop": false,
+      "auto_next": false,
+      "playback_rate": 1.0,
+      "reversed_playback_rate": 1.0,
+      "notes": "",
+      "dedent_notes": true,
+      "skip_animations": false,
+      "src": null,
+      "type": "video",
+      "direction": "horizontal",
+      "file": "slides\\files\\S06FataMedie\\1f956c0a49ea64851fb02b6ead50a4915c9e85eeec9d78bb115c46c28fecb54c.mp4",
+      "rev_file": "slides\\files\\S06FataMedie\\1f956c0a49ea64851fb02b6ead50a4915c9e85eeec9d78bb115c46c28fecb54c.mp4"
+    },
+    {
+      "loop": false,
+      "auto_next": false,
+      "playback_rate": 1.0,
+      "reversed_playback_rate": 1.0,
+      "notes": "",
+      "dedent_notes": true,
+      "skip_animations": false,
+      "src": null,
+      "type": "video",
+      "direction": "horizontal",
+      "file": "slides\\files\\S06FataMedie\\781f256fd19b6c0eecda574ab1af4be3ae893415ce28e35ac78dab1bcdc38103.mp4",
+      "rev_file": "slides\\files\\S06FataMedie\\781f256fd19b6c0eecda574ab1af4be3ae893415ce28e35ac78dab1bcdc38103.mp4"
+    },
+    {
+      "loop": false,
+      "auto_next": false,
+      "playback_rate": 1.0,
+      "reversed_playback_rate": 1.0,
+      "notes": "",
+      "dedent_notes": true,
+      "skip_animations": false,
+      "src": null,
+      "type": "video",
+      "direction": "horizontal",
+      "file": "slides\\files\\S06FataMedie\\eb641ff415bd74136c9a2297a1d16b5bf530e058ea3f8d06becccd1f8f0c0298.mp4",
+      "rev_file": "slides\\files\\S06FataMedie\\eb641ff415bd74136c9a2297a1d16b5bf530e058ea3f8d06becccd1f8f0c0298.mp4"
+    }
+  ],
+  "resolution": [
+    1920,
+    1080
+  ],
+  "background_color": "#f6f2ea"
+}

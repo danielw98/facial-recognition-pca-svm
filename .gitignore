@@ -1,0 +1,91 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# Dataset cache (LFW auto-downloads ~50 MB on first train run)
+data/
+
+# Trained model (run train.py to generate)
+models/*.pkl
+
+# Generated assets (run train.py then build.py to regenerate)
+web/static/generated/
+!web/static/generated/*.png
+!web/static/generated/prezentare-manim.html
+
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.nav
+*.out
+*.snm
+*.synctex.gz
+*.toc
+*.vrb
+
+# Referat source - only ship the compiled PDF
+referat/*
+!referat/recunoastere-faciala-cu-pca-si-svm.pdf
+
+# Experiment outputs (PNG plots, not source scripts)
+experiments/rgb/*.png
+experiments/rgb/*.pdf
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Manim slide video chunks
+slides/files/
+
+# Personal / internal
+CLAUDE.md
+.claude/
+slides_ok.md
+workflow.md
+docs/changelog/
+internal/
+inspiration/
+tmp_frames_s12/
+verify/
+media/
+resurse/
+mfput.log
+
+# Private web routes (verbal notes, local LAN review, raw video/probe browser)
+web/templates/verbal.html
+web/static/prezentare.html
+
+# Dev bundles and local preview HTML
+web/static/generated/*-dev.html
+web/static/generated/local-preview.html
+web/static/generated/s06v02_preview.html
+web/static/generated/probes/
+
+# Misc
+uploads/
+*.tmp

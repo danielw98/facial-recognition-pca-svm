@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% block title %}Eigenfaces + SVM &middot; Overview{% endblock %}
+
+{% block content %}
+<div class="reveal mb-4">
+  <div class="d-inline-flex align-items-center gap-2 mb-2 small fw-semibold"
+       style="color: var(--accent); background: var(--accent-soft);
+              padding: 0.25rem 0.7rem; border-radius: 999px;">
+    <i class="bi bi-stars"></i> Turk &amp; Pentland (1991), modernizat
+  </div>
+  <h1 class="mb-2">Recunoastere faciala cu PCA + SVM</h1>
+  <p class="lead text-muted mb-2">
+    In loc de distanta euclidiana in spatiul eigenvectorilor, folosim un clasificator
+    <strong>SVM (Support Vector Machines)</strong> cu kernel RBF.
+  </p>
+  <p class="text-muted mb-0">
+    <strong>PCA (Analiza Componentelor Principale)</strong> reduce dimensionalitatea imaginilor
+    de la 1850 de pixeli la 150 de componente principale (numite <em>eigenfaces</em>),
+    care captureaza directiile de varianta maxima in spatiul fetelor.
+    <strong>SVM</strong> invata un hiperplan de separare cu marja maxima in acest spatiu redus.
+  </p>
+</div>
+
+<!-- Pipeline -->
+<div class="card surface-muted border-0 mb-4 reveal">
+  <div class="card-body py-3">
+    <h6 class="mb-2"><i class="bi bi-diagram-3"></i> Pipeline</h6>
+    <img src="{{ url_for('static', filename='generated/pipeline.png') }}"
+         class="img-fluid rounded w-100"
+         alt="Pipeline: Imagine to Identity">
+  </div>
+</div>
+
+<!-- Stats -->
+{% if meta %}
+<div class="row g-3 mb-4 reveal">
+  <div class="col-6 col-md-3">
+    <div class="card text-center border-0 shadow-sm stat-card h-100">
+      <div class="card-body py-3">
+        <div class="fs-2 fw-bold" style="color: var(--accent);">{{ meta.n_train + meta.n_test }}</div>
+        <div class="small text-muted">Imagini totale</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card text-center border-0 shadow-sm stat-card h-100">
+      <div class="card-body py-3">
+        <div class="fs-2 fw-bold" style="color: var(--accent);">{{ meta.target_names | length }}</div>
+        <div class="small text-muted">Persoane</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card text-center border-0 shadow-sm stat-card h-100">
+      <div class="card-body py-3">
+        <div class="fs-2 fw-bold" style="color: var(--accent);">{{ meta.n_components }}</div>
+        <div class="small text-muted">Componente PCA</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card text-center border-0 shadow-sm stat-card h-100">
+      <div class="card-body py-3">
+        <div class="fs-2 fw-bold" style="color: var(--accent);">{{ "%.1f"|format(meta.accuracy * 100) }}%</div>
+        <div class="small text-muted">Acuratete test</div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endif %}
+
+<!-- Sample faces -->
+<div class="card border-0 shadow-sm mb-4 reveal">
+  <div class="card-body">
+    <h5 class="mb-1">Sample din dataset</h5>
+    <p class="text-muted small mb-3">
+      <a href="https://vis-www.cs.umass.edu/lfw/" target="_blank" rel="noopener">
+        <strong>LFW (Labeled Faces in the Wild)</strong></a>:
+      set de date public cu peste 13.000 de fotografii color
+      de personaje publice, rezolutie originala
+      <strong>250&times;250 px</strong>, in conditii necontrolate
+      (iluminare, unghi, expresie variabile).
+      Folosim varianta <em>funneled</em> (aliniata automat) si aplicam filtrul
+      <code>min_faces_per_person=70</code>, obtinand
+      <strong>6 persoane, 1217 imagini</strong>.
+      Preprocesare: factor de redimensionare 0.4 prin
+      <code>fetch_lfw_people</code> (rezultand 50&times;37 px),
+      conversie la <em>grayscale</em>, egalizare CLAHE
+      (<code>clipLimit=2.0</code>, <code>tileGridSize=(4,4)</code>) si normalizare
+      la \([0, 1]\).
+    </p>
+    <div class="text-center">
+      <img src="{{ url_for('static', filename='generated/sample_faces.png') }}"
+           class="img-fluid rounded"
+           alt="Sample faces from LFW dataset"
+           onerror="this.outerHTML='<div class=&quot;empty-state&quot;><i class=&quot;bi bi-image&quot;></i>Ruleaza <code>python train.py</code> pentru a genera imaginile.</div>'">
+    </div>
+  </div>
+</div>
+
+<!-- Concluzii -->
+<div class="card border-0 shadow-sm mb-4 reveal" style="border-left: 3px solid var(--accent) !important;">
+  <div class="card-body">
+    <h5 class="card-title mb-2">
+      <i class="bi bi-check2-circle text-accent"></i> Concluzii
+    </h5>
+    <p class="text-muted small mb-2">
+      Modelul antrenat pe LFW filtrat obtine <strong>87,3% acuratete</strong>
+      pe setul de test, cu un scor F1 ponderat de 0,87. Comparatia cu metoda
+      clasica <em>Eigenfaces</em> arata ca SVM aduce un castig substantial fata
+      de varianta originala Turk-Pentland (nearest centroid pe componente PCA fara
+      whitening, 64,3%); insa, adaugand whitening, un simplu clasificator prin
+      distanta euclidiana la centroidul clasei atinge <strong>88,5%</strong>, usor
+      peste SVM.
+    </p>
+    <p class="text-muted small mb-0">
+      Pe acest dataset, ipoteza implicita a metodei nearest centroid (clase
+      aproximativ sferice in spatiul whitened) este satisfacuta, iar avantajul
+      SVM dispare. Componenta cu adevarat critica este <strong>whitening-ul</strong>,
+      nu alegerea clasificatorului.
+    </p>
+  </div>
+</div>
+
+<div class="d-flex gap-2 flex-wrap reveal">
+  <a href="{{ url_for('eigenfaces') }}" class="btn btn-accent">
+    <i class="bi bi-grid-3x3-gap"></i> Vezi Eigenfaces
+  </a>
+  <a href="{{ url_for('visualizer') }}" class="btn btn-outline-accent">
+    <i class="bi bi-sliders"></i> Vizualizator interactiv
+  </a>
+  <a href="{{ url_for('metrics') }}" class="btn btn-outline-accent">
+    <i class="bi bi-bar-chart-line"></i> Metrici model
+  </a>
+</div>
+{% endblock %}

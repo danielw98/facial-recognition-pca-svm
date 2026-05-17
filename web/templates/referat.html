@@ -1,0 +1,426 @@
+{% extends "base.html" %}
+
+{% block title %}Teorie Matematică &middot; Eigenfaces + SVM{% endblock %}
+
+{% block content %}
+<div class="d-flex align-items-start justify-content-between flex-wrap gap-2 mb-4 reveal">
+  <div>
+    <h2 class="mb-1"><i class="bi bi-journal-text text-accent"></i> Teorie Matematică</h2>
+    <p class="text-muted mb-0">Formule și demonstrații din referatul lucrării</p>
+  </div>
+  <a href="{{ url_for('paper') }}" class="btn btn-outline-accent btn-sm" target="_blank">
+    <i class="bi bi-file-earmark-pdf"></i> Descarca referat (PDF)
+  </a>
+</div>
+
+<ul class="nav nav-segmented mb-4" id="referatTabs" role="tablist">
+  <li class="nav-item" role="presentation">
+    <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-pca" type="button">
+      <i class="bi bi-grid-3x3"></i> PCA
+    </button>
+  </li>
+  <li class="nav-item" role="presentation">
+    <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-svm" type="button">
+      <i class="bi bi-bounding-box"></i> SVM
+    </button>
+  </li>
+  <li class="nav-item" role="presentation">
+    <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-svd" type="button">
+      <i class="bi bi-diagram-2"></i> SVD
+    </button>
+  </li>
+  <li class="nav-item" role="presentation">
+    <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-glosar" type="button">
+      <i class="bi bi-book"></i> Glosar
+    </button>
+  </li>
+</ul>
+
+<div class="tab-content" id="referatTabsContent">
+
+  <!-- ── PCA ── -->
+  <div class="tab-pane fade show active" id="tab-pca" role="tabpanel">
+
+    <section class="mb-5">
+      <h3>1. Reprezentarea imaginii</h3>
+      <p>
+        O imagine <em>grayscale</em> de \(h \times w\) pixeli se reprezintă ca vector
+        \(\mathbf{x} \in \mathbb{R}^d\), cu \(d = h \cdot w\).
+        Pentru <strong>LFW (Labeled Faces in the Wild)</strong>, setul de date folosit
+        în aplicație, după conversia la <em>grayscale</em> și redimensionarea la
+        \(50 \times 37\) px, avem \(d = 50 \times 37 = 1850\).
+      </p>
+    </section>
+
+    <section class="mb-5">
+      <h3>2. Centrarea datelor și matricea de covarianță</h3>
+      <p>Fie \(X \in \mathbb{R}^{n \times d}\) matricea de date. Centrul:</p>
+      \[
+        \boldsymbol{\mu} = \frac{1}{n} \sum_{i=1}^n \mathbf{x}_i, \qquad
+        \tilde{X} = X - \mathbf{1}\boldsymbol{\mu}^\top
+      \]
+      <p><strong>Matricea de covarianță empirică:</strong></p>
+      \[
+        C = \frac{1}{n}\, \tilde{X}^\top \tilde{X} \;\in\; \mathbb{R}^{d \times d}
+      \]
+      <div class="alert alert-secondary">
+        <strong>Proprietate:</strong> \(C\) este simetrică și pozitiv semidefinită, deci admite
+        diagonalizare ortogonală: \(C = Q \Lambda Q^\top\).
+      </div>
+    </section>
+
+    <section class="mb-5">
+      <h3>3. Direcția de varianță maximă (Teorema PCA)</h3>
+      <p>Prima componentă principală este soluția problemei de optimizare:</p>
+      \[
+        \mathbf{u}_1 = \operatorname*{arg\,max}_{\|\mathbf{u}\|=1} \; \mathbf{u}^\top C \,\mathbf{u}
+      \]
+      <p><strong>Demonstrație (multiplicatori Lagrange):</strong></p>
+      \[
+        \mathcal{L}(\mathbf{u}, \lambda)
+        = \mathbf{u}^\top C\, \mathbf{u}
+        - \lambda\bigl(\|\mathbf{u}\|^2 - 1\bigr)
+      \]
+      \[
+        \frac{\partial \mathcal{L}}{\partial \mathbf{u}} = \mathbf{0}
+        \;\Longrightarrow\;
+        2C\mathbf{u} - 2\lambda\mathbf{u} = \mathbf{0}
+        \;\Longrightarrow\;
+        C\mathbf{u} = \lambda\mathbf{u}
+      \]
+      <p>
+        Recunoaștem ecuația de valori proprii. Varianta proiectată în punctul optim:
+      </p>
+      \[
+        \mathbf{u}^\top C\, \mathbf{u}
+        = \mathbf{u}^\top (\lambda\mathbf{u})
+        = \lambda\,\|\mathbf{u}\|^2
+        = \lambda
+      \]
+      <p>Maximul se atinge pentru \(\lambda = \lambda_1\), cea mai mare valoare proprie a lui \(C\).</p>
+    </section>
+
+    <section class="mb-5">
+      <h3>4. Proiecția și reconstrucția</h3>
+      <p>
+        Primii \(k\) vectori proprii formează matricea de proiecție
+        \(U_k = [\mathbf{u}_1 \mid \cdots \mid \mathbf{u}_k] \in \mathbb{R}^{d \times k}\).
+      </p>
+      \[
+        \mathbf{z} = U_k^\top (\mathbf{x} - \boldsymbol{\mu}) \;\in\; \mathbb{R}^k
+      \]
+      <p>Reconstrucție aproximativă din \(k\) eigenfaces:</p>
+      \[
+        \mathbf{x} \;\approx\; \boldsymbol{\mu} + \sum_{i=1}^k \alpha_i\, \mathbf{u}_i,
+        \qquad \alpha_i = \mathbf{u}_i^\top(\mathbf{x} - \boldsymbol{\mu})
+      \]
+    </section>
+
+    <section class="mb-5">
+      <h3>5. Varianță explicată cumulativă</h3>
+      \[
+        \text{VEC}(k) = \frac{\displaystyle\sum_{i=1}^k \lambda_i}{\displaystyle\sum_{i=1}^d \lambda_i}
+      \]
+      <p>
+        Se alege \(k\) astfel încât \(\text{VEC}(k) \geq 0{,}95\).
+        <strong>Whitening:</strong> \(\tilde{\alpha}_i = \alpha_i / \sqrt{\lambda_i}\)
+        normalizează toate componentele la varianță unitară, util pentru SVM cu kernel RBF.
+      </p>
+    </section>
+
+  </div><!-- /tab-pca -->
+
+  <!-- ── SVM ── -->
+  <div class="tab-pane fade" id="tab-svm" role="tabpanel">
+
+    <section class="mb-5">
+      <h3>1. Clasificatorul cu Marjă Maximă</h3>
+      <p>
+        Dat un set de antrenare \(\{(\mathbf{z}_i, y_i)\}_{i=1}^n\) cu \(y_i \in \{-1, +1\}\),
+        SVM liniar caută hiperplanul \(\mathbf{w}^\top \mathbf{z} + b = 0\) care maximizează marja:
+      </p>
+      \[
+        \min_{\mathbf{w},\,b} \; \frac{1}{2}\|\mathbf{w}\|^2
+        \quad \text{astfel încât} \quad
+        y_i\bigl(\mathbf{w}^\top \mathbf{z}_i + b\bigr) \geq 1, \;\forall i
+      \]
+      <p>Marja geometrică față de hiperplan este \(\dfrac{2}{\|\mathbf{w}\|}\).</p>
+    </section>
+
+    <section class="mb-5">
+      <h3>2. SVM cu marjă moale (Soft-Margin)</h3>
+      \[
+        \min_{\mathbf{w},\,b,\,\boldsymbol{\xi}} \;
+        \frac{1}{2}\|\mathbf{w}\|^2 + C\sum_{i=1}^n \xi_i
+        \quad \text{astfel încât} \quad
+        y_i(\mathbf{w}^\top \mathbf{z}_i + b) \geq 1 - \xi_i,\; \xi_i \geq 0
+      \]
+      <p>
+        Parametrul \(C\) controlează trade-off-ul între marjă și erori de clasificare.
+      </p>
+    </section>
+
+    <section class="mb-5">
+      <h3>3. Condițiile KKT și formularea duală</h3>
+      <p>
+        Atașând fiecărei constrângeri un multiplicator Lagrange \(\alpha_i \geq 0\),
+        condițiile Karush-Kuhn-Tucker conduc la:
+      </p>
+      \[
+        \mathbf{w} = \sum_{i=1}^n \alpha_i\, y_i\, \mathbf{x}_i,
+        \qquad
+        \sum_{i=1}^n \alpha_i\, y_i = 0,
+        \qquad
+        \alpha_i \bigl[y_i(\mathbf{w}^\top \mathbf{x}_i + b) - 1\bigr] = 0
+      \]
+      <p>
+        Substituind în lagrangian se obține problema duală:
+      </p>
+      \[
+        \max_{\boldsymbol{\alpha}}\; \sum_{i=1}^n \alpha_i
+        - \frac{1}{2} \sum_{i,j=1}^{n} \alpha_i\,\alpha_j\,y_i\,y_j\,
+          \langle \mathbf{x}_i, \mathbf{x}_j \rangle
+        \quad \text{cu} \quad
+        0 \leq \alpha_i \leq C
+      \]
+      <p>
+        Din complementaritate, doar punctele cu \(\alpha_i > 0\) contribuie la soluție
+        - aceștia sunt <em>vectorii suport</em>, situați chiar pe hiperplanele de
+        margine. Problema duală depinde de date doar prin produsele scalare
+        \(\langle \mathbf{x}_i, \mathbf{x}_j \rangle\), ceea ce deschide drumul către
+        funcțiile kernel.
+      </p>
+    </section>
+
+    <section class="mb-5">
+      <h3>3. Kernel RBF</h3>
+      <p>
+        Pentru date neseparabile liniar, SVM folosește o funcție kernel care calculează
+        produsul scalar în spațiul caracteristicilor fără a-l materializa explicit:
+      </p>
+      \[
+        K(\mathbf{z}_i, \mathbf{z}_j)
+        = \exp\!\left(-\gamma \|\mathbf{z}_i - \mathbf{z}_j\|^2\right)
+      \]
+      <p>
+        Decizia de clasificare pentru un punct nou \(\mathbf{z}\):
+      </p>
+      \[
+        \hat{y} = \operatorname{sgn}\!\left(\sum_{i \in SV} \alpha_i y_i K(\mathbf{z}_i, \mathbf{z}) + b\right)
+      \]
+      <p>unde suma rulează doar peste <em>vectorii suport</em> (punctele de pe marjă).</p>
+    </section>
+
+    <section class="mb-5">
+      <h3>4. Extensia multiclasă (One-vs-Rest)</h3>
+      <p>
+        Pentru \(m\) persoane se antrenează \(m\) clasificatori binari.
+        Clasa prezisă este cea cu scorul decizional maxim:
+      </p>
+      \[
+        \hat{c} = \operatorname*{arg\,max}_{c \in \{1,\ldots,m\}}
+        \left(\sum_{i \in SV_c} \alpha_i y_i K(\mathbf{z}_i, \mathbf{z}) + b_c\right)
+      \]
+    </section>
+
+  </div><!-- /tab-svm -->
+
+  <!-- ── SVD ── -->
+  <div class="tab-pane fade" id="tab-svd" role="tabpanel">
+
+    <section class="mb-5">
+      <h3>1. Descompunerea în Valori Singulare</h3>
+      <p>Orice matrice \(A \in \mathbb{R}^{m \times n}\) se poate scrie:</p>
+      \[
+        A = U \Sigma V^\top
+      \]
+      <p>
+        unde \(U \in \mathbb{R}^{m \times m}\), \(V \in \mathbb{R}^{n \times n}\) sunt
+        ortogonale, iar \(\Sigma \in \mathbb{R}^{m \times n}\) este diagonală cu
+        \(\sigma_1 \geq \sigma_2 \geq \cdots \geq 0\).
+      </p>
+    </section>
+
+    <section class="mb-5">
+      <h3>2. Legătura SVD - Covarianță</h3>
+      <p>
+        Aplicând SVD matricei centrate \(\tilde{X} = U\Sigma V^\top\):
+      </p>
+      \[
+        \tilde{X}^\top \tilde{X}
+        = (U\Sigma V^\top)^\top (U\Sigma V^\top)
+        = V \Sigma^\top U^\top U \Sigma V^\top
+        = V \Sigma^2 V^\top
+      \]
+      \[
+        C = \frac{1}{n}\tilde{X}^\top\tilde{X} = V\,\frac{\Sigma^2}{n}\,V^\top
+      \]
+      <p>
+        Deci coloanele lui \(V\) sunt vectorii proprii ai lui \(C\), iar
+        \(\lambda_i = \sigma_i^2 / n\). Eigenfaces = coloanele lui \(V\).
+      </p>
+    </section>
+
+    <section class="mb-5">
+      <h3>3. Avantajul practic</h3>
+      <p>
+        Când \(n \ll d\) (\(n \approx 1000\), \(d = 1850\)), diagonalizarea directă a lui
+        \(C \in \mathbb{R}^{d \times d}\) ar necesita \(\mathcal{O}(d^3)\) operații.
+        SVD truncat (primele \(k\) valori singulare) reduce complexitatea la
+        \(\mathcal{O}(ndk)\), semnificativ mai eficient.
+      </p>
+      \[
+        \tilde{X} \approx U_k \Sigma_k V_k^\top
+        \quad (k \ll \min(n,d))
+      \]
+    </section>
+
+    <section class="mb-5">
+      <h3>4. Teorema Eckart-Young</h3>
+      <p>
+        Dintre toate matricele de rang cel mult \(k\), cea mai bună aproximare a lui
+        \(X\) în norma Frobenius este truncarea SVD la primele \(k\) componente:
+      </p>
+      \[
+        X_k = \sum_{i=1}^k \sigma_i\, u_i\, v_i^\top,
+        \qquad
+        \|X - X_k\|_F^2 = \sum_{i=k+1}^{\min(m,n)} \sigma_i^2
+      \]
+      <p>
+        Pe această proprietate se bazează reducerea de dimensionalitate prin PCA:
+        păstrarea primelor \(k\) componente minimizează eroarea de reconstrucție în
+        sensul Frobenius.
+      </p>
+    </section>
+
+  </div><!-- /tab-svd -->
+
+  <!-- ── Glosar ── -->
+  <div class="tab-pane fade" id="tab-glosar" role="tabpanel">
+
+    <section class="mb-4">
+      <h3>Concepte</h3>
+      <dl class="row">
+        <dt class="col-sm-3">CLAHE</dt>
+        <dd class="col-sm-9"><em>Contrast Limited Adaptive Histogram Equalization</em>.
+          Egalizare locală a histogramei cu limitarea amplificării zgomotului.</dd>
+
+        <dt class="col-sm-3">Computer vision</dt>
+        <dd class="col-sm-9">Vedere artificială; domeniu care procesează informația
+          vizuală.</dd>
+
+        <dt class="col-sm-3">Curse of dimensionality</dt>
+        <dd class="col-sm-9">Blestemul dimensionalității; în spații de dimensiune mare
+          distanțele euclidiene devin aproape uniforme și clasificarea bazată pe
+          distanță își pierde eficacitatea.</dd>
+
+        <dt class="col-sm-3">Eigenface</dt>
+        <dd class="col-sm-9">Vector propriu al matricei de covarianță, reformatat ca
+          matrice de pixeli.</dd>
+
+        <dt class="col-sm-3">Grayscale</dt>
+        <dd class="col-sm-9">Tonuri de gri; reprezentarea imaginii ca matrice scalară,
+          fiecare pixel având o intensitate în \([0, 255]\).</dd>
+
+        <dt class="col-sm-3">Kernel trick</dt>
+        <dd class="col-sm-9">Aplicarea unui algoritm liniar într-un spațiu transformat
+          fără calculul explicit al transformării.</dd>
+
+        <dt class="col-sm-3">KKT</dt>
+        <dd class="col-sm-9">Condițiile Karush-Kuhn-Tucker, condiții necesare
+          de optimalitate pentru probleme cu constrângeri de inegalitate.</dd>
+
+        <dt class="col-sm-3">LFW</dt>
+        <dd class="col-sm-9"><em>Labeled Faces in the Wild</em>; set de date public cu
+          fotografii de fețe etichetate.</dd>
+
+        <dt class="col-sm-3">Overfitting</dt>
+        <dd class="col-sm-9">Supraantrenare; modelul învață particularități ale datelor
+          de antrenare și nu generalizează pe date noi.</dd>
+
+        <dt class="col-sm-3">PCA</dt>
+        <dd class="col-sm-9"><em>Principal Component Analysis</em>; reducerea
+          dimensionalității prin proiecție pe direcțiile de varianță maximă.</dd>
+
+        <dt class="col-sm-3">RBF</dt>
+        <dd class="col-sm-9"><em>Radial Basis Function</em>; nucleu gaussian
+          \(K(\mathbf{x}, \mathbf{x}') = \exp(-\gamma \|\mathbf{x} - \mathbf{x}'\|^2)\).</dd>
+
+        <dt class="col-sm-3">SVD</dt>
+        <dd class="col-sm-9"><em>Singular Value Decomposition</em>; descompunerea în
+          valori singulare.</dd>
+
+        <dt class="col-sm-3">SVM</dt>
+        <dd class="col-sm-9"><em>Support Vector Machine</em>; clasificator care caută
+          hiperplanul cu margine maximă.</dd>
+
+        <dt class="col-sm-3">Whitening</dt>
+        <dd class="col-sm-9">Normalizarea componentelor PCA prin împărțire la
+          \(\sqrt{\lambda_i}\) astfel încât toate să aibă varianță unitară.</dd>
+      </dl>
+    </section>
+
+    <section class="mb-4">
+      <h3>Evaluare și metrici</h3>
+      <dl class="row">
+        <dt class="col-sm-3">Cross-validation</dt>
+        <dd class="col-sm-9">Validare încrucișată; setul de antrenare se împarte în
+          \(k\) părți disjuncte, modelul se antrenează pe \(k-1\) părți și se
+          evaluează pe partea rămasă, repetând de \(k\) ori. Scorul raportat este
+          media celor \(k\) valori obținute.</dd>
+
+        <dt class="col-sm-3">TP, FN, FP, TN</dt>
+        <dd class="col-sm-9"><em>true positives</em>, <em>false negatives</em>,
+          <em>false positives</em>, <em>true negatives</em>; cadranele matricei de
+          confuzie pentru o clasă fixată.</dd>
+
+        <dt class="col-sm-3">Precizie</dt>
+        <dd class="col-sm-9"><em>precision</em>;
+          \(P = \dfrac{TP}{TP + FP}\).</dd>
+
+        <dt class="col-sm-3">Recall</dt>
+        <dd class="col-sm-9">\(R = \dfrac{TP}{TP + FN}\).</dd>
+
+        <dt class="col-sm-3">F1-score</dt>
+        <dd class="col-sm-9">Media armonică între precizie și recall:
+          \(F_1 = \dfrac{2 P R}{P + R}\).</dd>
+
+        <dt class="col-sm-3">Suport</dt>
+        <dd class="col-sm-9"><em>support</em>; numărul de exemple dintr-o clasă în
+          setul de evaluare.</dd>
+      </dl>
+    </section>
+
+    <section class="mb-4">
+      <h3>Biblioteci software</h3>
+      <dl class="row">
+        <dt class="col-sm-3">Matplotlib</dt>
+        <dd class="col-sm-9">Bibliotecă pentru generarea graficelor.
+          <a href="https://matplotlib.org/stable/" target="_blank" rel="noopener">
+            matplotlib.org/stable</a></dd>
+
+        <dt class="col-sm-3">NumPy</dt>
+        <dd class="col-sm-9">Bibliotecă pentru tablouri n-dimensionale și algebră
+          liniară.
+          <a href="https://numpy.org/doc/stable/" target="_blank" rel="noopener">
+            numpy.org/doc/stable</a></dd>
+
+        <dt class="col-sm-3">OpenCV</dt>
+        <dd class="col-sm-9">Bibliotecă pentru procesarea imaginilor.
+          <a href="https://docs.opencv.org/4.x/" target="_blank" rel="noopener">
+            docs.opencv.org/4.x</a></dd>
+
+        <dt class="col-sm-3">scikit-learn</dt>
+        <dd class="col-sm-9">Bibliotecă pentru învățare automată (PCA, SVM, validare
+          încrucișată).
+          <a href="https://scikit-learn.org/stable/" target="_blank" rel="noopener">
+            scikit-learn.org/stable</a></dd>
+      </dl>
+    </section>
+
+  </div><!-- /tab-glosar -->
+
+</div><!-- /tab-content -->
+{% endblock %}
+
+{# MathJax is loaded globally from base.html #}

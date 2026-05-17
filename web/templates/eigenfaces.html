@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block title %}Eigenfaces & Reconstructie{% endblock %}
+
+{% block content %}
+<div class="reveal mb-4">
+  <h1 class="h2 fw-bold mb-1"><i class="bi bi-grid-3x3-gap text-accent"></i> Eigenfaces</h1>
+  <p class="text-muted mb-0">
+    Vectorii proprii ai matricei de covarianta a setului de imagini de fete,
+    reformatati ca imagini.
+  </p>
+</div>
+
+<!-- Mean face -->
+<div class="card mb-4 border-0 shadow-sm reveal">
+  <div class="card-body">
+    <h5 class="card-title">Fata Medie (\(\boldsymbol{\mu}\))</h5>
+    <p class="text-muted small mb-3">
+      Media aritmetica a tuturor imaginilor de antrenare. Este termenul constant din formula
+      de reconstructie:
+    </p>
+    <div class="text-center math-display mb-3">
+      \[
+        \mathbf{f} \approx \boldsymbol{\mu} + \sum_{i=1}^{k} \alpha_i \mathbf{u}_i
+      \]
+    </div>
+    <p class="text-muted small mb-3">
+      PCA opereaza pe datele <em>centrate</em>
+      \(\tilde{X} = X - \mathbf{1}\boldsymbol{\mu}^\top\).
+    </p>
+    <div class="text-center">
+      <img src="{{ url_for('static', filename='generated/mean_face.png') }}"
+           class="rounded" style="max-height:200px"
+           alt="Mean face"
+           onerror="this.outerHTML='<div class=&quot;empty-state&quot;><i class=&quot;bi bi-image&quot;></i>Ruleaza <code>python train.py</code>.</div>'">
+    </div>
+  </div>
+</div>
+
+<!-- Eigenfaces grid -->
+<div class="card mb-4 border-0 shadow-sm reveal">
+  <div class="card-body">
+    <h5 class="card-title">Top 16 Eigenfaces</h5>
+    <p class="text-muted small">
+      Fiecare <em>eigenface</em> este un vector propriu al matricei de covarianta a setului de date,
+      reformat ca imagine.
+    </p>
+    <div class="text-center">
+      <img src="{{ url_for('static', filename='generated/eigenfaces_grid.png') }}"
+           class="img-fluid rounded"
+           alt="Eigenfaces grid"
+           onerror="this.outerHTML='<div class=&quot;empty-state&quot;><i class=&quot;bi bi-image&quot;></i>Ruleaza <code>python train.py</code> prima data.</div>'">
+    </div>
+    <div class="mt-3 small text-muted">
+      <p class="mb-2"><strong>Ce captureaza fiecare grup de componente</strong> (la modelul nostru):</p>
+      <ul class="mb-0">
+        <li><strong>PC 1-3</strong>: iluminarea globala. PC 1 prinde
+          contrastul lateral stanga-dreapta, PC 2 contrastul opus, PC 3 iluminarea
+          verticala (jos vs sus). Sunt cele mai energetice componente, pentru ca LFW
+          are poze in conditii de lumina foarte variate.</li>
+        <li><strong>PC 4-8</strong>: structura globala a fetei: conturul,
+          accentuari ale ochilor, formei gurii si nasului. PC 4 arata ca o expresie
+          ampla, PC 6-7 separa zonele frunte / barbie / obraji.</li>
+        <li><strong>PC 9-16</strong>: detalii locale specifice: texturi
+          ale parului, conturul ochilor, riduri si umbre fine. Imaginea devine vizibil
+          mai &bdquo;zgomotoasa&rdquo; pe masura ce indicele creste.</li>
+        <li><strong>Componente de ordin mai mare</strong>: codifica diferente foarte
+          fine intre persoane si artefacte ale datasetului; varianta capturata scade
+          rapid (a se vedea scree plot).</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- Reconstruction -->
+<div class="card border-0 shadow-sm reveal">
+  <div class="card-body">
+    <h5 class="card-title">Reconstructie Progresiva</h5>
+    <p class="text-muted small">
+      O imagine de fata poate fi reconstruita ca o combinatie liniara de eigenfaces:
+    </p>
+    <div class="text-center math-display mb-3">
+      \[
+        \mathbf{f} \approx \boldsymbol{\mu} + \sum_{i=1}^{k} \alpha_i \mathbf{u}_i
+      \]
+    </div>
+    <p class="text-muted small">
+      unde \(\boldsymbol{\mu}\) este fata medie, \(\mathbf{u}_i\) sunt eigenfaces
+      (vectorii proprii ai matricei de covarianta), iar
+      \(\alpha_i = \mathbf{u}_i^\top(\mathbf{f} - \boldsymbol{\mu})\)
+      sunt coordonatele in spatiul PCA.
+      Cu cat \(k\) e mai mare, cu atat reconstructia e mai fidela.
+    </p>
+    <div class="text-center">
+      <img src="{{ url_for('static', filename='generated/reconstruction.png') }}"
+           class="img-fluid rounded"
+           alt="Progressive reconstruction"
+           onerror="this.outerHTML='<div class=&quot;empty-state&quot;><i class=&quot;bi bi-image&quot;></i>Ruleaza <code>python train.py</code> prima data.</div>'">
+    </div>
+    <p class="text-muted small text-center mt-2">
+      La <strong>k=150</strong> componente (din ~1288 disponibile), reconstructia e deja
+      foarte apropiata de original, si totusi dimensionalitatea e redusa de la 1850 la 150.
+    </p>
+  </div>
+</div>
+{% endblock %}

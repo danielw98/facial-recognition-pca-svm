@@ -16,10 +16,18 @@ data/
 # Trained model (run train.py to generate)
 models/*.pkl
 
-# Generated assets (run train.py then build.py to regenerate)
-web/static/generated/
-!web/static/generated/*.png
-!web/static/generated/prezentare-manim.html
+# Generated assets - track plots + HQ bundle, ignore large binary dirs and dev files
+web/static/generated/videos/
+web/static/generated/probes/
+web/static/generated/animations/
+web/static/generated/*-dev.html
+web/static/generated/local-preview.html
+web/static/generated/s06v02_preview.html
+web/static/generated/screenshots.html
+web/static/generated/report.json
+web/static/generated/report.txt
+web/static/generated/eigenfaces_data.json
+web/static/generated/referat.pdf
 
 # LaTeX build artifacts
 *.aux

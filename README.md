@@ -32,37 +32,37 @@ while keeping the same SVM hyperparameters.
 **Eigenfaces.** The top 150 principal components learned from LFW.
 Each face-shaped basis vector captures a direction of maximum variance in the dataset.
 
-<img src="web/static/generated/eigenfaces_grid.png" width="60%">
+<p align="center"><img src="web/static/generated/eigenfaces_grid.png" width="65%"></p>
 
 **Sample faces.** Six classes from LFW: Colin Powell, Donald Rumsfeld, George W. Bush,
 Gerhard Schroeder, Hugo Chavez, Tony Blair. Each shown with CLAHE normalization applied.
 
-<img src="web/static/generated/sample_faces.png" width="60%">
+<p align="center"><img src="web/static/generated/sample_faces.png" width="65%"></p>
 
 **PCA scatter.** First two principal components, colored by class.
 Classes are not linearly separable here; the RBF kernel lifts them into
 a higher-dimensional space where the SVM margin is clean.
 
-<img src="web/static/generated/pca_scatter.png" width="50%">
+<p align="center"><img src="web/static/generated/pca_scatter.png" width="55%"></p>
 
 **Confusion matrix.** Per-class predictions on the 244-sample test set.
 George W. Bush (largest class) dominates the diagonal; smaller classes benefit
 from class-weight balancing.
 
-<img src="web/static/generated/confusion_matrix.png" width="50%">
+<p align="center"><img src="web/static/generated/confusion_matrix.png" width="55%"></p>
 
 **Accuracy per class.** Precision, recall, and F1 broken out by person.
 
-<img src="web/static/generated/accuracy_per_class.png" width="50%">
+<p align="center"><img src="web/static/generated/accuracy_per_class.png" width="70%"></p>
 
 **Reconstruction error vs. components.** Retained variance as a function of
 the number of PCA components. The elbow at ~150 components justifies the choice.
 
-<img src="web/static/generated/scree_plot.png" width="50%">
+<p align="center"><img src="web/static/generated/scree_plot.png" width="72%"></p>
 
 **Pipeline diagram.** CLAHE -> PCA (whiten) -> GridSearchCV -> SVC with probability.
 
-<img src="web/static/generated/pipeline.png" width="60%">
+<p align="center"><img src="web/static/generated/pipeline.png" width="65%"></p>
 
 ---
 

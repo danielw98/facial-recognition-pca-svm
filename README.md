@@ -32,37 +32,37 @@ while keeping the same SVM hyperparameters.
 **Eigenfaces.** The top 150 principal components learned from LFW.
 Each face-shaped basis vector captures a direction of maximum variance in the dataset.
 
-![Eigenfaces grid](web/static/generated/eigenfaces_grid.png)
+<img src="web/static/generated/eigenfaces_grid.png" width="60%">
 
 **Sample faces.** Six classes from LFW: Colin Powell, Donald Rumsfeld, George W. Bush,
 Gerhard Schroeder, Hugo Chavez, Tony Blair. Each shown with CLAHE normalization applied.
 
-![Sample faces](web/static/generated/sample_faces.png)
+<img src="web/static/generated/sample_faces.png" width="60%">
 
 **PCA scatter.** First two principal components, colored by class.
 Classes are not linearly separable here; the RBF kernel lifts them into
 a higher-dimensional space where the SVM margin is clean.
 
-![PCA scatter](web/static/generated/pca_scatter.png)
+<img src="web/static/generated/pca_scatter.png" width="50%">
 
 **Confusion matrix.** Per-class predictions on the 244-sample test set.
 George W. Bush (largest class) dominates the diagonal; smaller classes benefit
 from class-weight balancing.
 
-![Confusion matrix](web/static/generated/confusion_matrix.png)
+<img src="web/static/generated/confusion_matrix.png" width="50%">
 
 **Accuracy per class.** Precision, recall, and F1 broken out by person.
 
-![Accuracy per class](web/static/generated/accuracy_per_class.png)
+<img src="web/static/generated/accuracy_per_class.png" width="50%">
 
 **Reconstruction error vs. components.** Retained variance as a function of
 the number of PCA components. The elbow at ~150 components justifies the choice.
 
-![Scree plot](web/static/generated/scree_plot.png)
+<img src="web/static/generated/scree_plot.png" width="50%">
 
 **Pipeline diagram.** CLAHE -> PCA (whiten) -> GridSearchCV -> SVC with probability.
 
-![Pipeline](web/static/generated/pipeline.png)
+<img src="web/static/generated/pipeline.png" width="60%">
 
 ---
 

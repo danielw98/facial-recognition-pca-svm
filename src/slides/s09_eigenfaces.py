@@ -234,14 +234,16 @@ class S09Eigenfaces(SceneSlide):
 
         bar_width = (scree_ax.x_axis.length / N_TOTAL) * 0.7
         bars = []
-        # Bars la magnitudinea reala a fiecarei lambda_i (fara gain).
+        # Bars la magnitudinea reala. fill_opacity=0 INITIAL - barele
+        # invizibile la inceput. Pe parcursul loop-ului k=1..150, fiecare
+        # bar k-1 face animate.set_fill(opacity=0.70) -> apare progresiv.
         for i in range(N_TOTAL):
             x_pos = scree_ax.c2p(i + 1, 0)[0]
             h_unit = float(var_eig[i])
             h_screen = float(scree_ax.y_axis.unit_size * h_unit)
             bar = Rectangle(
                 width=bar_width, height=max(h_screen, 0.005),
-                fill_color=SCREE_BAR_COLOR, fill_opacity=0.70,
+                fill_color=SCREE_BAR_COLOR, fill_opacity=0.0,
                 stroke_color=None, stroke_width=0,
             )
             bar.move_to((x_pos, scree_ax.c2p(0, 0)[1] + h_screen / 2, 0.0))
@@ -251,14 +253,15 @@ class S09Eigenfaces(SceneSlide):
         # Scree label sters (user request). Chart-ul se descurca singur cu
         # axele +λ₁ annotation + 95% line.
 
-        # λ₁ annotation - in dreapta primei bare, putin mai sus decat
-        # varful ei ca sa nu suprapuna 95% line.
-        top_lbl = Tex(
-            tex_safe(rf"$\lambda_1 \approx {EIG_MAX:.2f}$"),
+        # λ_k annotation - se actualizeaza la fiecare iteratie. MathTex direct
+        # (NU tex_safe - acela escapeaza _ in subscript-uri si rupe rendering-ul).
+        top_lbl = MathTex(
+            rf"\lambda_{{1}} \approx {EIG_MAX:.2f}",
             color=SCREE_BAR_COLOR, font_size=20,
         )
         top_lbl.move_to((bars[0].get_center()[0] + 1.4,
                          bars[0].get_top()[1] + 0.18, 0.0))
+        TOP_LBL_POS = top_lbl.get_center()
 
         # 95% threshold line (dashed red, like matplotlib reference)
         y95_screen = scree_ax.c2p(0, 0.95 * Y_MAX)[1]
@@ -339,6 +342,12 @@ class S09Eigenfaces(SceneSlide):
             if k <= N_TOTAL:
                 bar_anims.append(bars[k - 1].animate.set_fill(opacity=0.85))
 
+            # Update top_lbl: lambda_k cu valoarea curenta var_eig[k-1].
+            new_top_lbl = MathTex(
+                rf"\lambda_{{{k}}} \approx {float(var_eig[k - 1]):.2f}",
+                color=SCREE_BAR_COLOR, font_size=20,
+            ).move_to(TOP_LBL_POS)
+
             # Variance % updates (global cumvar, matches bars + curve)
             new_pct_value = float(cumvar[k] * 100)
 
@@ -350,6 +359,7 @@ class S09Eigenfaces(SceneSlide):
                 FadeIn(new_rec, run_time=rt * 0.6),
                 Transform(k_label, new_k_label),
                 Transform(range_indicator, new_range),
+                Transform(top_lbl, new_top_lbl),
                 k_curve.animate.set_value(float(k)),
                 var_pct.animate.set_value(new_pct_value),
                 *anims_strip,

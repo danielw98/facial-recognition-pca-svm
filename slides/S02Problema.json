@@ -11,8 +11,8 @@
       "src": null,
       "type": "video",
       "direction": "horizontal",
-      "file": "slides\\files\\S02Problema\\448472d3588fdfc918becf30de6b299da5f47e6b14195fc169701f43564bd73f.mp4",
-      "rev_file": "slides\\files\\S02Problema\\448472d3588fdfc918becf30de6b299da5f47e6b14195fc169701f43564bd73f.mp4"
+      "file": "slides\\files\\S02Problema\\e5aba05a68a50769994471b159ff622e94db4ddd6b55a506f4774b2b1c4a9667.mp4",
+      "rev_file": "slides\\files\\S02Problema\\e5aba05a68a50769994471b159ff622e94db4ddd6b55a506f4774b2b1c4a9667.mp4"
     },
     {
       "loop": false,
@@ -25,8 +25,8 @@
       "src": null,
       "type": "video",
       "direction": "horizontal",
-      "file": "slides\\files\\S02Problema\\71cbf29afdabcdd3b6b88afc9f37add6c57f9a133b491395d1839ed8af371ece.mp4",
-      "rev_file": "slides\\files\\S02Problema\\71cbf29afdabcdd3b6b88afc9f37add6c57f9a133b491395d1839ed8af371ece.mp4"
+      "file": "slides\\files\\S02Problema\\df571751b941d2accccf84af2f61b24829a79e2d1e0dac0dc4a61ab018ede3b5.mp4",
+      "rev_file": "slides\\files\\S02Problema\\df571751b941d2accccf84af2f61b24829a79e2d1e0dac0dc4a61ab018ede3b5.mp4"
     },
     {
       "loop": false,
@@ -39,8 +39,8 @@
       "src": null,
       "type": "video",
       "direction": "horizontal",
-      "file": "slides\\files\\S02Problema\\affa5711076a3de5bd2dd6741b54c5b65303c8cdf196b0d25023e7dabd0ad3b8.mp4",
-      "rev_file": "slides\\files\\S02Problema\\affa5711076a3de5bd2dd6741b54c5b65303c8cdf196b0d25023e7dabd0ad3b8.mp4"
+      "file": "slides\\files\\S02Problema\\5ca994c827f0315ca1cdf86eae42ecf52853a33cea3624a584df54c7ab1b61d9.mp4",
+      "rev_file": "slides\\files\\S02Problema\\5ca994c827f0315ca1cdf86eae42ecf52853a33cea3624a584df54c7ab1b61d9.mp4"
     },
     {
       "loop": false,
@@ -53,8 +53,8 @@
       "src": null,
       "type": "video",
       "direction": "horizontal",
-      "file": "slides\\files\\S02Problema\\a5199596b7d80ef405b0b26f22a5e8035f72a78238a4c984d4b967b6978dd36f.mp4",
-      "rev_file": "slides\\files\\S02Problema\\a5199596b7d80ef405b0b26f22a5e8035f72a78238a4c984d4b967b6978dd36f.mp4"
+      "file": "slides\\files\\S02Problema\\633186d4db1df17c94137272f4322bbf47966179579b27848a71ed4487a2fa0b.mp4",
+      "rev_file": "slides\\files\\S02Problema\\633186d4db1df17c94137272f4322bbf47966179579b27848a71ed4487a2fa0b.mp4"
     },
     {
       "loop": false,
@@ -67,13 +67,13 @@
       "src": null,
       "type": "video",
       "direction": "horizontal",
-      "file": "slides\\files\\S02Problema\\c5604e0f6d5c22f48b755f3c66c46045ba09a4ac7a05847b0e40c5e796f5e3a5.mp4",
-      "rev_file": "slides\\files\\S02Problema\\c5604e0f6d5c22f48b755f3c66c46045ba09a4ac7a05847b0e40c5e796f5e3a5.mp4"
+      "file": "slides\\files\\S02Problema\\cc1f3e90c139b0b2b0986c00f873a6c4f61e872472c289f6054ea16ac287f0e0.mp4",
+      "rev_file": "slides\\files\\S02Problema\\cc1f3e90c139b0b2b0986c00f873a6c4f61e872472c289f6054ea16ac287f0e0.mp4"
     }
   ],
   "resolution": [
-    854,
-    480
+    1920,
+    1080
   ],
   "background_color": "#f6f2ea"
 }

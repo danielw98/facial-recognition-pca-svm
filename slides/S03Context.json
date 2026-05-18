@@ -11,13 +11,13 @@
       "src": null,
       "type": "video",
       "direction": "horizontal",
-      "file": "slides\\files\\S03Context\\4dcaf67fbaf235779ad9945db8617ff606302bc9860229eb8655b878252682d4.mp4",
-      "rev_file": "slides\\files\\S03Context\\4dcaf67fbaf235779ad9945db8617ff606302bc9860229eb8655b878252682d4.mp4"
+      "file": "slides\\files\\S03Context\\3dccffa2d9a9e3b3d87d99839f2a5e7a2923bf83e7eeff7ebf86f0fcaf316e0e.mp4",
+      "rev_file": "slides\\files\\S03Context\\3dccffa2d9a9e3b3d87d99839f2a5e7a2923bf83e7eeff7ebf86f0fcaf316e0e.mp4"
     }
   ],
   "resolution": [
-    854,
-    480
+    1920,
+    1080
   ],
   "background_color": "#f6f2ea"
 }

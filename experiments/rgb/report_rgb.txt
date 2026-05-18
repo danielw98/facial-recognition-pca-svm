@@ -1,0 +1,12 @@
+                   precision    recall  f1-score   support
+
+     Ariel Sharon       1.00      0.56      0.72        16
+     Colin Powell       0.90      0.94      0.92        47
+  Donald Rumsfeld       0.90      0.79      0.84        24
+    George W Bush       0.82      0.95      0.88       106
+Gerhard Schroeder       0.94      0.68      0.79        22
+       Tony Blair       0.85      0.76      0.80        29
+
+         accuracy                           0.86       244
+        macro avg       0.90      0.78      0.83       244
+     weighted avg       0.87      0.86      0.86       244

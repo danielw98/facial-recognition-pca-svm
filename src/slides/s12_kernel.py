@@ -20,8 +20,8 @@ sys.path.insert(0, str(Path(__file__).parent.parent.parent))
 
 import numpy as np
 from manim import (
-    ThreeDAxes, Dot3D, Surface, ParametricFunction, DashedLine,
-    Circle, Annulus, DashedVMobject,
+    ThreeDAxes, Dot3D, Surface, ParametricFunction, DashedLine, Line,
+    Circle, Annulus, DashedVMobject, Polygon,
     MathTex, Text, VGroup,
     FadeIn, FadeOut, Create, Write, LaggedStart, Flash, Indicate,
     TransformFromCopy,
@@ -70,23 +70,24 @@ class S12Kernel(BasicThreeDSlide):
         # below, the paraboloid silhouette tops out around scene y=+1.6,
         # well below the eyebrow at y=+3.65 - and well above the bottom
         # band y=-2.85 where all the captions live.
-        # Axes BIGGER (x/y_length 5.5 vs 4.0) - 2D footprint mai mare,
-        # ocupa mai mult din ecran in top-down view (user request).
-        # z_length 3.0 (vs 2.4) face paraboloid mai inalt vizibil in oblique.
+        # Axes - footprint mare in 2D (5.5) dar paraboloid compact pe vertical
+        # (z_length 2.2) ca sa nu depaseasca eyebrow-ul KERNEL TRICK la tilt.
         axes = ThreeDAxes(
             x_range=[-2, 2, 1],
             y_range=[-2, 2, 1],
-            z_range=[0, 4, 1],
+            z_range=[0, 3, 1],
             x_length=5.5,
             y_length=5.5,
-            z_length=3.0,
+            z_length=2.2,
             axis_config={
                 "color": Palette.INK_SOFT,
                 "stroke_width": 1.2,
                 "include_ticks": False,
             },
         )
-        axes.shift(UP * 0.2)
+        # Shift DOWN ca paraboloidul (care creste in sus din xy) sa aiba
+        # spatiu pe vertical fara sa atinga eyebrow-ul.
+        axes.shift(DOWN * 0.3)
 
         # ── 3. xy-plane regions (disc A, ring B) ────────────────────────────
         # Compute screen radii from axes (preserves z=0 placement).
@@ -121,11 +122,13 @@ class S12Kernel(BasicThreeDSlide):
         ])
 
         # ── 5. Paraboloid surface z = x^2 + y^2 ─────────────────────────────
-        # u/v_range ±1.7 - acopera toti punctele B (max radii_B=1.4) cu margin.
+        # u/v_range ±1.5 - acopera punctele B (max radii_B=1.4) cu margin mic.
+        # Max z atins = 2.25, in z_range [0, 3]. La z_length=2.2, paraboloidul
+        # cel mai inalt e la screen y ~ +1.65 (fata de centrul axei shifted).
         paraboloid = Surface(
             lambda u, v: axes.c2p(u, v, u ** 2 + v ** 2),
-            u_range=[-1.7, 1.7],
-            v_range=[-1.7, 1.7],
+            u_range=[-1.5, 1.5],
+            v_range=[-1.5, 1.5],
             resolution=(28, 28),
             fill_color=Palette.ACCENT,
             fill_opacity=0.22,
@@ -136,31 +139,8 @@ class S12Kernel(BasicThreeDSlide):
         # ManiCE supports checkerboard_colors for shading.
         paraboloid.set_style(stroke_opacity=0.6)
 
-        # ── 6. Separating plane at z = Z_PLANE ──────────────────────────────
-        # Disc plane of radius PLANE_R_DISPLAY (extended past BOUNDARY_R=0.85
-        # so the viewer sees the disc is part of a wider hyperplane), centered
-        # at z=Z_PLANE. The `intersection_ring` at r=BOUNDARY_R sits prominently
-        # inside the disc, marking the geometric intersection with the
-        # paraboloid bowl. The old +-1.5 square hung outside the bowl cross-
-        # section and read as floating at z~0 instead of at the intersection
-        # level.
-        PLANE_R_DISPLAY = 1.4
-        r_plane_screen = np.linalg.norm(
-            axes.c2p(PLANE_R_DISPLAY, 0, 0) - axes.c2p(0, 0, 0)
-        )
-        sep_plane = Circle(
-            radius=r_plane_screen,
-            color=Palette.ACCENT_ON_DARK,
-            stroke_width=1.8,
-            fill_color=Palette.ACCENT,
-            fill_opacity=0.28,
-        )
-        sep_plane.move_to(axes.c2p(0, 0, Z_PLANE))
-
-        # ── 6b. Intersection ring (plane ∩ paraboloid) ──────────────────────
-        # Where the separating plane cuts the paraboloid, we get a circle of
-        # radius BOUNDARY_R at height Z_PLANE. Its projection onto xy is the
-        # boundary circle - this is the preimage phi^-1(plane).
+        # Doar inelul de intersectie (z = Z_PLANE) - user request: minimal.
+        # Inelul sus + drop_lines + preimage_circle in xy = poveste completa.
         intersection_ring = ParametricFunction(
             lambda t: axes.c2p(
                 BOUNDARY_R * np.cos(t),
@@ -171,8 +151,7 @@ class S12Kernel(BasicThreeDSlide):
             color=Palette.ACCENT,
             stroke_width=5.5,
         )
-        # Vertical dashed drop-lines from intersection ring down to xy-plane.
-        # Show that the 3D ring projects onto the 2D boundary circle.
+
         N_DROPS = 16
         drop_lines = VGroup(*[
             DashedLine(
@@ -185,8 +164,7 @@ class S12Kernel(BasicThreeDSlide):
             )
             for t in np.linspace(0, 2 * np.pi, N_DROPS, endpoint=False)
         ])
-        # Preimage circle in xy-plane (sits ON TOP of the existing dashed
-        # boundary so the viewer sees them overlap). Solid + accent stroke.
+
         preimage_circle = ParametricFunction(
             lambda t: axes.c2p(
                 BOUNDARY_R * np.cos(t),
@@ -197,6 +175,7 @@ class S12Kernel(BasicThreeDSlide):
             color=Palette.ACCENT,
             stroke_width=4.0,
         )
+
         preimage_lbl = MathTex(
             r"\varphi^{-1}(H) = \{x : \|x\| = R\}",
             font_size=24, color=Palette.ACCENT,
@@ -281,8 +260,10 @@ class S12Kernel(BasicThreeDSlide):
         # apare in jumatatea inferioara a ecranului, lasand spatiu sus pt
         # paraboloid. AICI E "transitia planului mai jos" - via camera, nu
         # via shift axes (mentine alinierea dots/axes).
+        # frame_center=UP*1.0 shifteaza focal in sus considerabil => paraboloid
+        # apare central pe ecran fara sa atinga eyebrow-ul KERNEL TRICK sus.
         self.move_camera(phi=65 * DEGREES, theta=-65 * DEGREES,
-                         frame_center=UP * 0.6,
+                         frame_center=UP * 1.0,
                          run_time=1.6, rate_func=rate_functions.smooth)
         self.add_fixed_in_frame_mobjects(cap_feature)
         self.play(FadeOut(cap_answer), FadeIn(cap_feature),
@@ -309,7 +290,6 @@ class S12Kernel(BasicThreeDSlide):
         self.play(
             FadeIn(phi_lbl),
             LaggedStart(*lift_anims, lag_ratio=0.02),
-            FadeIn(sep_plane),
             run_time=2.6, rate_func=rate_functions.smooth,
         )
         self.next_slide()
@@ -358,21 +338,20 @@ class S12Kernel(BasicThreeDSlide):
         for d, p in zip(dots_B, pts_B):
             drop_anims.append(d.animate.move_to(axes.c2p(*p, 0)))
 
+        # PASTRAM sep_plane vizibil (hiperplanul H ramane la z=Z_PLANE) ca
+        # spectatorul sa nu confunde cercul dashed in xy cu hiperplanul.
         self.play(
             FadeOut(phi_lbl), FadeIn(phi_inv_lbl),
             LaggedStart(*drop_anims, lag_ratio=0.02),
-            FadeOut(sep_plane),
             FadeOut(intersection_ring),
             FadeOut(drop_lines),
-            FadeOut(preimage_circle),
             FadeOut(preimage_lbl),
             run_time=2.0, rate_func=rate_functions.smooth,
         )
         self.next_slide()
 
         # ── BEAT 5: loop one more time (faster) ─────────────────────────────
-        # Both phi_lbl and phi_inv_lbl are already fixed-in-frame from beats 3
-        # and 4 (we never removed that status). Just FadeOut / FadeIn to swap.
+        # sep_plane ramane vizibil tot timpul - nu mai fade out/in.
         lift_anims2 = []
         for d, t in zip(dots_A, targets_A):
             lift_anims2.append(d.animate.move_to(t))
@@ -381,7 +360,6 @@ class S12Kernel(BasicThreeDSlide):
         self.play(
             FadeOut(phi_inv_lbl), FadeIn(phi_lbl),
             LaggedStart(*lift_anims2, lag_ratio=0.015),
-            FadeIn(sep_plane),
             run_time=1.5, rate_func=rate_functions.smooth,
         )
         # Second inverse - quicker
@@ -393,20 +371,22 @@ class S12Kernel(BasicThreeDSlide):
         self.play(
             FadeOut(phi_lbl), FadeIn(phi_inv_lbl),
             LaggedStart(*drop_anims2, lag_ratio=0.015),
-            FadeOut(sep_plane),
             run_time=1.5, rate_func=rate_functions.smooth,
         )
         self.next_slide()
 
         # ── BEAT 6: camera back top-down + kernel formula ───────────────────
+        # Reset frame_center la ORIGIN (era UP*1.0 in beat 2) ca xy-plane sa
+        # apara centrat din nou la top-down.
         self.move_camera(phi=0 * DEGREES, theta=-90 * DEGREES,
+                         frame_center=ORIGIN,
                          run_time=1.4, rate_func=rate_functions.smooth)
         # Hide paraboloid + phi label. cap_feature fades out, kernel_block
-        # takes the bottom-band slot at y=-2.85 as the closing conclusion.
-        # No cap_original return - the kernel formula IS the conclusion.
+        # takes the bottom-band slot.
         self.add_fixed_in_frame_mobjects(kernel_block)
         self.play(
             FadeOut(paraboloid),
+            FadeOut(preimage_circle),
             FadeOut(phi_inv_lbl),
             FadeOut(cap_feature),
             FadeIn(kernel_block, shift=0.2 * UP),

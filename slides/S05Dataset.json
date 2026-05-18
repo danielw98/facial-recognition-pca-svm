@@ -11,8 +11,8 @@
       "src": null,
       "type": "video",
       "direction": "horizontal",
-      "file": "slides\\files\\S05Dataset\\78b96ad5fcab5e40163996ff24b8f767d8039edec3e6adf0d8de2131b371a6f1.mp4",
-      "rev_file": "slides\\files\\S05Dataset\\78b96ad5fcab5e40163996ff24b8f767d8039edec3e6adf0d8de2131b371a6f1.mp4"
+      "file": "slides\\files\\S05Dataset\\f62d2ee80c5099dacd461f6f31be18b1985d8b416bf3d3c46e241512cc2e2429.mp4",
+      "rev_file": "slides\\files\\S05Dataset\\f62d2ee80c5099dacd461f6f31be18b1985d8b416bf3d3c46e241512cc2e2429.mp4"
     },
     {
       "loop": false,
@@ -25,8 +25,8 @@
       "src": null,
       "type": "video",
       "direction": "horizontal",
-      "file": "slides\\files\\S05Dataset\\06241c0abf2c55d19c37d3bb0d260d6410c5ca6c98a1a79a3ab03542e9b3b666.mp4",
-      "rev_file": "slides\\files\\S05Dataset\\06241c0abf2c55d19c37d3bb0d260d6410c5ca6c98a1a79a3ab03542e9b3b666.mp4"
+      "file": "slides\\files\\S05Dataset\\e1a0dad6292a3af04220bdca0dcc29b935bf9a2cb2ca649343a44c03a52fad5f.mp4",
+      "rev_file": "slides\\files\\S05Dataset\\e1a0dad6292a3af04220bdca0dcc29b935bf9a2cb2ca649343a44c03a52fad5f.mp4"
     },
     {
       "loop": false,
@@ -39,13 +39,13 @@
       "src": null,
       "type": "video",
       "direction": "horizontal",
-      "file": "slides\\files\\S05Dataset\\7ab3e4a458ebe9465d7234e16533a5da9c1651cd72f50e8bf3608674239d7fb7.mp4",
-      "rev_file": "slides\\files\\S05Dataset\\7ab3e4a458ebe9465d7234e16533a5da9c1651cd72f50e8bf3608674239d7fb7.mp4"
+      "file": "slides\\files\\S05Dataset\\014b2a68ce0210052ae67e66d8935aa99f84a647e1a098285ff00a15700ccb2c.mp4",
+      "rev_file": "slides\\files\\S05Dataset\\014b2a68ce0210052ae67e66d8935aa99f84a647e1a098285ff00a15700ccb2c.mp4"
     }
   ],
   "resolution": [
-    854,
-    480
+    1920,
+    1080
   ],
   "background_color": "#f6f2ea"
 }

@@ -1,0 +1,18 @@
+{
+  "target_names": [
+    "Ariel Sharon",
+    "Colin Powell",
+    "Donald Rumsfeld",
+    "George W Bush",
+    "Gerhard Schroeder",
+    "Tony Blair"
+  ],
+  "image_shape": [
+    50,
+    37
+  ],
+  "accuracy": 0.8729508196721312,
+  "n_train": 973,
+  "n_test": 244,
+  "n_components": 150
+}

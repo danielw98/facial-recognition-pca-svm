@@ -117,7 +117,7 @@ class S19Multumesc(SceneSlide):
         )
         coord_line = Tex(
             _tex_safe(r"Coordonator: Conf.\ dr.\ Alina Claudia Petrescu-Niță \quad $\cdot$ \quad FSA, UNSTPB"),
-            color=Palette.INK_MUTED_ON_DARK, font_size=24,
+            color=Palette.INK_ON_DARK, font_size=24,
         )
         authors_block = VGroup(authors_row1, authors_row2, coord_line).arrange(
             DOWN, buff=0.20,
@@ -130,11 +130,7 @@ class S19Multumesc(SceneSlide):
         qr.set_width(3.4)
         qr.move_to((3.6, 0.3, 0.0))
 
-        qr_caption = Tex(
-            _tex_safe(r"\textit{scanează pentru demo live}"),
-            color=Palette.INK_MUTED_ON_DARK, font_size=30,
-        )
-        qr_caption.next_to(qr, DOWN, buff=0.30)
+        # qr_caption picat - call-to-action e deja in headline ("Scaneaza.").
 
         # Animatie - FadeIn secventiat, fara next_slide la final (ultimul slide)
         self.play(FadeIn(thanks, shift=0.2 * UP), run_time=0.7)
@@ -142,6 +138,6 @@ class S19Multumesc(SceneSlide):
         self.play(FadeIn(url_label), FadeIn(url_text), FadeIn(url_extra),
                   run_time=0.6)
         self.play(FadeIn(repo_url), run_time=0.4)
-        self.play(FadeIn(qr), FadeIn(qr_caption), run_time=0.7)
+        self.play(FadeIn(qr), run_time=0.7)
         self.play(FadeIn(authors_block), run_time=0.5)
         self.wait(2.5)

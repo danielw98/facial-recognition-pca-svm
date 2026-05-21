@@ -5,7 +5,7 @@
       "auto_next": false,
       "playback_rate": 1.0,
       "reversed_playback_rate": 1.0,
-      "notes": "",
+      "notes": "Partea II: PCA - Principal Component Analysis (Analiza Componentelor Principale). IDEE CHEIE (non-math): fetele reale, desi traiesc 'oficial' intr-un spatiu cu 1850 de coordonate (pixeli), REAL formeaza o suprafata mult mai mica acolo - 'fete arata ca fete', nu ca pixeli aleatori. PCA gaseste aceasta suprafata - asa reducem 1850 dimensiuni la ~150 fara sa pierdem identitatea. ANALOGIE: ca cand intr-un fluviu de date, gasesti curentii principali si urmaresti doar ei, nu toata apa. TRANZITIE: 'Mai intai datele.'",
       "dedent_notes": true,
       "skip_animations": false,
       "src": null,

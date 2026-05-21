@@ -94,7 +94,18 @@ class S13Pipeline(SceneSlide):
         feet.move_to((0.0, -2.4, 0.0))
 
         self.play(Write(title), FadeIn(sub, shift=0.1 * UP), run_time=1.2)
-        self.next_slide()
+        self.next_slide(notes=(
+            "Pipeline COMPLET - 5 pasi de la imagine la identitate. "
+            "1) Imagine bruta 50x37 pixeli. "
+            "2) Grayscale + CLAHE - normalizare contrast. "
+            "3) PCA cu 150 componente - x in R^1850 -> z in R^150 (proiectie pe eigenfaces). "
+            "4) SVM cu kernel RBF - 6 clasificatori one-vs-rest (avem 6 persoane). "
+            "5) Identitate - clasa cu scor maxim. "
+            "DOUA TRANSFORMARI critice: x -> z prin PCA, z -> y prin RBF kernel. "
+            "ANALOGIE non-math: ca o fabrica de procesare. La intrare = poza. La iesire = numele persoanei. "
+            "Intre, fiecare statie face un pas specific - reducere de dimensiune, masurare distante in spatiu redus, "
+            "votare in 6 clasificatori. Modelul nu e magic - e o secventa de transformari matematice clare."
+        ))
         for card in cards:
             self.play(FadeIn(card, shift=0.2 * UP), run_time=0.4)
         self.next_slide()

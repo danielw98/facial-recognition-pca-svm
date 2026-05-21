@@ -61,4 +61,11 @@ class S03Context(SceneSlide):
         self.wait(0.4)
         self.play(FadeIn(comment, shift=0.1 * DOWN), run_time=0.8)
         self.wait(2.0)
-        self.next_slide()
+        self.next_slide(notes=(
+            "1991, MIT Media Lab. Turk si Pentland publica 'Eigenfaces for Recognition' - primul sistem care merge cvasi-real-time. "
+            "Ideea CHEIE (non-math version): in loc sa comparam fete pixel cu pixel (ar fi un milion de comparatii), "
+            "gasim cateva 'directii principale de variatie' intre fete - tip 'cat de mult variaza nasul', 'cat variaza fruntea' - "
+            "si comparam doar acolo. Mult mai rapid. "
+            "Noi pastram ideea (eigenfaces), dar inlocuim clasificatorul lor cu SVM cu kernel RBF (mai modern, mai robust). "
+            "TRANZITIE (Partea II): 'Cum gasim aceste directii?'"
+        ))

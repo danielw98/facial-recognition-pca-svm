@@ -21,7 +21,8 @@ SCENES = [
     ("09",  "src/slides/s09_eigenfaces.py",       "S09Eigenfaces"),
     ("10",  "src/slides/s10_partea_svm.py",       "S10ParteaSVM"),
     ("11",  "src/slides/s11_svm.py",              "S11SVM"),
-    ("12",  "src/slides/s12_kernel.py",           "S12Kernel"),
+    # ("12",  "src/slides/s12_kernel.py",           "S12Kernel"),  # v1 superseded by v2
+    ("12v2","src/slides/s12_kernel_v2.py",        "S12KernelV2"),
     ("13",  "src/slides/s13_pipeline.py",         "S13Pipeline"),
     ("14",  "src/slides/s14_rezultate.py",        "S14Rezultate"),
     ("15",  "src/slides/s15_confuzie.py",         "S15Confuzie"),
@@ -48,6 +49,7 @@ TITLES = {
     "10":  "Partea III - SVM",
     "11":  "Maximizam marginea",
     "12":  "Kernel trick (3D paraboloid)",
+    "12v2":"Kernel trick v2 (sep_plane + camera 72/-50)",
     "13":  "Pipeline complet",
     "14":  "Rezultate (87.3%)",
     "15":  "Matricea de confuzie",

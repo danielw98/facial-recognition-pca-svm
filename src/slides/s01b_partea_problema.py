@@ -54,4 +54,9 @@ class S01BParteaProblema(SceneSlide):
         self.play(Write(title), run_time=1.4)
         self.play(FadeIn(subtitle), FadeIn(rom, shift=0.3 * UP), run_time=1.0)
         self.wait(1.2)
-        self.next_slide()
+        self.next_slide(notes=(
+            "Partea I: PROBLEMA. Inainte de orice algebra, ce vrem matematic? "
+            "Pornim de la o fotografie. Vrem la final o identitate - 'aceasta este X'. "
+            "Pentru non-math: gandeste-te ca primesti o poza necunoscuta si vrei sa stii cine e in poza. "
+            "TRANZITIE: 'Concret, asta inseamna...' -> pipeline de preprocesare."
+        ))

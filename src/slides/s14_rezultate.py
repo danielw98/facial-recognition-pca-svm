@@ -63,7 +63,15 @@ class S14Rezultate(SceneSlide):
 
         self.play(FadeIn(eyebrow), run_time=0.5)
         self.play(Write(headline), run_time=2.0)
-        self.next_slide()
+        self.next_slide(notes=(
+            "**87.3% acuratete** pe setul de TEST - 244 imagini pe care modelul NU le-a vazut in training. "
+            "ANALOGIE: este ca un student care nu a vazut subiectele de examen, totusi raspunde corect la 87 din 100 intrebari. "
+            "F1 mediu ponderat = 0.869. Indica performanta ECHILIBRATA pe clase, nu doar pe cea majoritara. "
+            "Precizie = 0.879 - cand modelul spune 'este X', are dreptate in 88% din cazuri. "
+            "MATH: F1 = 2 * precision * recall / (precision + recall). Echilibreaza intre 'cati am identificat corect' "
+            "si 'cati din cei identificati sunt cu adevarat X'. "
+            "Pentru sase persoane in dataset, asta e un rezultat solid."
+        ))
         self.play(FadeIn(stats, shift=0.2 * UP), run_time=0.8)
         self.wait(2.0)
         self.next_slide()

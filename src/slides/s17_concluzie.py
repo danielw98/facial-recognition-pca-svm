@@ -56,7 +56,18 @@ class S17Concluzie(SceneSlide):
         self.play(FadeIn(eb), run_time=0.5)
         self.play(Write(msg1), run_time=2.0)
         self.play(FadeIn(msg1_sub, shift=0.15 * UP), run_time=0.7)
-        self.next_slide()
+        self.next_slide(notes=(
+            "CONCLUZIE + APLICATII (slide-ul de inchidere). "
+            "Mesajul cheie: tot ce am facut astazi (diagonalizare, Lagrange, valori proprii, kernel) "
+            "**NU sunt doar exercitii pentru examenul de algebra liniara**. Invatam aceste lucruri cu UN MOTIV. "
+            "5 APLICATII practice care urmeaza (click prin ele): "
+            "1) **PROCESARE IMAGINI**: JPEG foloseste DCT (descompunere in valori singulare implicit). "
+            "2) **RECOMANDARI**: Netflix, Spotify folosesc SVD pe matrice utilizator-continut. "
+            "3) **MOTOARE CAUTARE**: PageRank-ul Google = VECTORUL PROPRIU al lantului Markov pe graful linkurilor. "
+            "4) **MECANICA CUANTICA**: ecuatia Schrödinger H*psi = E*psi e LITERAL o problema de valori proprii. "
+            "5) **VIBRATII + SISTEME DINAMICE**: modurile proprii ale unei structuri = vectorii proprii ai matricei de rigiditate. "
+            "INCHIDERE: 'Everything is maths, basically. Multumim pentru atentie.' PAUZA 2-3s inainte de Multumim."
+        ))
 
         # ── Phase 2: second message (replace first ones) ────────────────────
         msg2 = _VG(

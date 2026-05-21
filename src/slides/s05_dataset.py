@@ -75,7 +75,16 @@ class S05Dataset(SceneSlide):
 
         # ── Animate ─────────────────────────────────────────────────────────
         self.play(Write(title), run_time=1.0)
-        self.next_slide()
+        self.next_slide(notes=(
+            "Dataset: Labeled Faces in the Wild (LFW), filtrat la persoane cu >=70 imagini. "
+            "Rezultat: 6 persoane, 1217 imagini total. In general LIDERI politici din anii 2000 (Bush, Sharon, etc.) "
+            "pentru ca jurnalismul le-a fotografiat des. "
+            "Iluminare si unghiuri VARIABILE - NU e dataset de studio. Fotografii reale din presa. "
+            "ANALOGIE non-math: imagineaza un album de fotografii din ziare - "
+            "fiecare persoana e fotografiata in zeci de situatii diferite (zambind, sever, in profil, lumina puternica/slaba). "
+            "Modelul trebuie sa invete CINE e persoana, nu in CE conditii e fotografiata. "
+            "In dreapta vedeti 20 fete random - ca sa aveti o senzatie despre variabilitate."
+        ))
         self.play(FadeIn(stats, shift=0.2 * UP), run_time=0.6)
         self.next_slide()
         self.play(FadeIn(cap_grp, shift=0.1 * UP), run_time=0.5)

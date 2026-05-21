@@ -49,4 +49,11 @@ class S10ParteaSVM(SceneSlide):
         self.play(Write(title), run_time=1.5)
         self.play(FadeIn(subtitle), FadeIn(rom, shift=0.3 * UP), run_time=1.0)
         self.wait(1.5)
-        self.next_slide()
+        self.next_slide(notes=(
+            "Partea III: SVM - Support Vector Machine. "
+            "IDEE CHEIE (non-math): am redus fetele la 150 numere (post-PCA). "
+            "Acum 'CINE e in poza?' = 'in care grup cad cele 150 numere?'. "
+            "SVM cauta linia/planul/hiperplanul care separa CEL MAI BINE doua categorii - cu cea mai mare BANDA DE SIGURANTA intre ele. "
+            "ANALOGIE: imagineaza ca ai puncte pe podea de 2 culori si vrei sa pui o linie care le separa cat mai 'la mijloc' - "
+            "asa daca apare un punct nou care e usor inafara, tot stii unde apartine."
+        ))

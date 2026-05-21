@@ -48,7 +48,18 @@ class S07Diagonalizare(SceneSlide):
         self._LAM = np.diag([3.0, 2.0])
 
         self._act_equation()
-        self.next_slide()
+        self.next_slide(notes=(
+            "DIAGONALIZAREA C = Q Lambda Q^T. "
+            "**Spectral theorem**: pentru o matrice simetrica, exista o baza ortonormata de VECTORI PROPRII v1, v2... "
+            "in care C devine DIAGONALA. "
+            "INTUITIE (non-math): cand C apuca un vector propriu v, doar IL INTINDE cu factorul lambda. "
+            "Directia NU SE SCHIMBA, doar lungimea. "
+            "ANALOGIE: imagineaza C ca o functie care 'lucreaza' pe vectori. Pentru majoritatea vectorilor, ii rasuceste si stira. "
+            "Dar exista cateva directii speciale (vectorii proprii) unde NU rasuceste, doar trage in lungime. "
+            "MATH: v1 e directia cu lambda=3 (cea mai intinsa). v2 e perpendiculara, lambda=2 (mai putin intinsa). "
+            "FORMA MATRICEALA: C = Q * Lambda * Q^T. Q are vectorii proprii pe coloane. Lambda are valorile proprii pe diagonala. "
+            "DE CE conteaza? Pentru ca asta e baza PCA-ului. Vectorii proprii = directiile principale de varianta. Vom vedea pe s08."
+        ))
 
         self._act_plane()
         self.next_slide()

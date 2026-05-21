@@ -111,7 +111,16 @@ class S16PerClasa(SceneSlide):
         stack.move_to((0.0, -1.0, 0.0))
 
         self.play(Write(title), FadeIn(sub, shift=0.1 * UP), run_time=1.2)
-        self.next_slide()
+        self.next_slide(notes=(
+            "Performanta per CLASA - confirma diagnosticul de pe s15. "
+            "PRECIZIA este UNIFORMA peste clase (81%-100%). Cand modelul spune 'este X', are dreptate consistent. "
+            "RECALL-ul urmareste numarul de exemple: 97% la Bush (106 imagini), 62% la Sharon (16 imagini). "
+            "**MODELUL NU E PARTINITOR. DATASETUL ESTE.** "
+            "Asta e diferenta intre algoritm slab si date dezechilibrate. Aici e DATE problem, nu MODEL problem. "
+            "MEDIA PONDERATA: 87.9% precizie, 87.3% recall, F1 = 0.869. "
+            "ANALOGIE non-math: profesorul (modelul) este corect cand spune ceva (precizie). "
+            "Dar pierde unele exemple ale claselor mai rare (recall scazut pe clase mici)."
+        ))
         self.play(FadeIn(header), run_time=0.4)
         self.play(*[FadeIn(r, shift=0.1 * UP) for r in rows],
                   run_time=1.2, lag_ratio=0.12)

@@ -5,7 +5,7 @@
       "auto_next": false,
       "playback_rate": 1.0,
       "reversed_playback_rate": 1.0,
-      "notes": "",
+      "notes": "SVM in 2D - intuitie. Doua clase: +1 si -1. Vrem o LINIE care le separa. Dar NU orice linie - aceea care lasa CEA MAI MARE BANDA DE SIGURANTA intre clase. ANALOGIE non-math: imagineaza o autostrada cu doua trotuare. Vrei sa pictezi linia centrala astfel incat sa fie cat mai DEPARTE de ambele trotuare. Daca un picaturi mici de vopsea o iau in lateral, tot raman pe partea corecta a liniei. MATH: latimea benzii = 2/||w||. Maximizam marginea <=> minimizam (1/2)||w||^2 cu constrangerile ca toate punctele +1 sa fie pe o parte, -1 pe alta. VECTORII SUPORT: punctele care 'opresc' banda - cele care ating exact marginea. Doar ELE determina linia. Restul ar putea sa dispara fara sa schimbe nimic. ANALOGIE: doar lampile cele mai aproape de marginea autostrazii decid latimea benzii de iluminare; lampile din departare nu conteaza pentru linia centrala.",
       "dedent_notes": true,
       "skip_animations": false,
       "src": null,
@@ -39,15 +39,15 @@
       "src": null,
       "type": "video",
       "direction": "horizontal",
-      "file": "slides\\files\\S11SVM\\f821601dedacebe5dcb11fd0bfdb7d3133a21c0072b1fc832badaaae1e91dc5f.mp4",
-      "rev_file": "slides\\files\\S11SVM\\f821601dedacebe5dcb11fd0bfdb7d3133a21c0072b1fc832badaaae1e91dc5f.mp4"
+      "file": "slides\\files\\S11SVM\\a9930b079e95d78deefae8a224f7fd460b792f21800c8a11176a7bc0d06dee7c.mp4",
+      "rev_file": "slides\\files\\S11SVM\\a9930b079e95d78deefae8a224f7fd460b792f21800c8a11176a7bc0d06dee7c.mp4"
     },
     {
       "loop": false,
       "auto_next": false,
       "playback_rate": 1.0,
       "reversed_playback_rate": 1.0,
-      "notes": "",
+      "notes": "SVM in 2D - intuitie. Doua clase: +1 si -1. Vrem o LINIE care le separa. Dar NU orice linie - aceea care lasa CEA MAI MARE BANDA DE SIGURANTA intre clase. ANALOGIE non-math: imagineaza o autostrada cu doua trotuare. Vrei sa pictezi linia centrala astfel incat sa fie cat mai DEPARTE de ambele trotuare. Daca un picaturi mici de vopsea o iau in lateral, tot raman pe partea corecta a liniei. MATH: latimea benzii = 2/||w||. Maximizam marginea <=> minimizam (1/2)||w||^2 cu constrangerile ca toate punctele +1 sa fie pe o parte, -1 pe alta. VECTORII SUPORT: punctele care 'opresc' banda - cele care ating exact marginea. Doar ELE determina linia. Restul ar putea sa dispara fara sa schimbe nimic. ANALOGIE: doar lampile cele mai aproape de marginea autostrazii decid latimea benzii de iluminare; lampile din departare nu conteaza pentru linia centrala.",
       "dedent_notes": true,
       "skip_animations": false,
       "src": null,

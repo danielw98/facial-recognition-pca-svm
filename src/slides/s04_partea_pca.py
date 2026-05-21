@@ -50,4 +50,11 @@ class S04PartePCA(SceneSlide):
         self.play(Write(title), run_time=1.5)
         self.play(FadeIn(subtitle), FadeIn(rom, shift=0.3 * UP), run_time=1.0)
         self.wait(1.5)
-        self.next_slide()
+        self.next_slide(notes=(
+            "Partea II: PCA - Principal Component Analysis (Analiza Componentelor Principale). "
+            "IDEE CHEIE (non-math): fetele reale, desi traiesc 'oficial' intr-un spatiu cu 1850 de coordonate (pixeli), "
+            "REAL formeaza o suprafata mult mai mica acolo - 'fete arata ca fete', nu ca pixeli aleatori. "
+            "PCA gaseste aceasta suprafata - asa reducem 1850 dimensiuni la ~150 fara sa pierdem identitatea. "
+            "ANALOGIE: ca cand intr-un fluviu de date, gasesti curentii principali si urmaresti doar ei, nu toata apa. "
+            "TRANZITIE: 'Mai intai datele.'"
+        ))

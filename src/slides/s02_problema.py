@@ -98,7 +98,19 @@ class S02Problema(SceneSlide):
         lbl = stage_label("Imagine LFW (color)", rf"${W_hi} \times {H_hi}$ px, RGB")
         self.play(FadeIn(img), Write(lbl), run_time=1.0)
         self.wait(1.0)
-        self.next_slide()
+        self.next_slide(notes=(
+            "Pipeline de preprocesare - 4 stages. "
+            "1) Pornim de la o fotografie color din LFW. "
+            "2) Convertim la GRAYSCALE - pentru recunoastere, identitatea NU depinde de culoare. "
+            "3) Resize la 50x37 pixeli - rezolutia standard din LFW. "
+            "4) CLAHE (Contrast Limited Adaptive Histogram Equalization) - normalizeaza contrast. "
+            "Imagini cu iluminari diferite (lumina/umbra) devin comparabile. "
+            "PASUL CRITIC (ultimul): VECTORIZARE. Citim pixelii rand cu rand (row-major) -> obtinem un vector x in R^1850. "
+            "MATH: 50 x 37 = 1850. "
+            "**NON-MATH KEY:** de aici incolo, o fata e UN PUNCT intr-un spatiu cu 1850 dimensiuni. "
+            "ANALOGIE: ca cand ai un oras cu 1850 strazi si fiecare fata = locatia unei case in oras. "
+            "Tot restul prezentarii e despre ce facem cu acel punct (cum gasim 'orasul vecin' = persoana asemanatoare)."
+        ))
 
         # ── Stage 2: grayscale ──────────────────────────────────────────────
         new_img = make_img(gray_rgb)

@@ -107,7 +107,17 @@ class S07BSvd(SceneSlide):
 
         # Beats: title, then per-block reveal, then note la final.
         self.play(FadeIn(badge), Write(title), run_time=1.2)
-        self.next_slide()
+        self.next_slide(notes=(
+            "In PRACTICA folosim SVD (Singular Value Decomposition) pe X tilda, NU diagonalizarea directa a C. "
+            "DE CE? Pentru ca C are dimensiunea 1850 x 1850, dar X are 1850 x 1217. SVD pe X e mai EFICIENT computational. "
+            "SVD: X_tilda = U * Sigma * V^T. "
+            "U si V sunt matrici ortogonale (rotatii). Sigma e diagonala cu valorile singulare. "
+            "LEGATURA cu diagonalizarea C: vectorii singulari stangi (coloanele U) sunt EXACT vectorii proprii ai lui C. "
+            "Valorile proprii ale C = patratele valorilor singulare ale X. "
+            "ANALOGIE non-math: SVD descopune o matrice in 'rotire + intindere + rotire'. "
+            "Cele 3 operatii: rotire initiala (V^T), intindere pe axe (Sigma), rotire finala (U). "
+            "Pentru noi: U ne da eigenfaces direct."
+        ))
         self.play(FadeIn(prob[0]), Write(prob[1]), run_time=0.9)
         self.next_slide()
         self.play(FadeIn(svd[0]), Write(svd[1]), run_time=0.9)

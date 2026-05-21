@@ -5,7 +5,7 @@
       "auto_next": false,
       "playback_rate": 1.0,
       "reversed_playback_rate": 1.0,
-      "notes": "",
+      "notes": "1991, MIT Media Lab. Turk si Pentland publica 'Eigenfaces for Recognition' - primul sistem care merge cvasi-real-time. Ideea CHEIE (non-math version): in loc sa comparam fete pixel cu pixel (ar fi un milion de comparatii), gasim cateva 'directii principale de variatie' intre fete - tip 'cat de mult variaza nasul', 'cat variaza fruntea' - si comparam doar acolo. Mult mai rapid. Noi pastram ideea (eigenfaces), dar inlocuim clasificatorul lor cu SVM cu kernel RBF (mai modern, mai robust). TRANZITIE (Partea II): 'Cum gasim aceste directii?'",
       "dedent_notes": true,
       "skip_animations": false,
       "src": null,

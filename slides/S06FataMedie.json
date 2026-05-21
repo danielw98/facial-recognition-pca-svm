@@ -5,7 +5,7 @@
       "auto_next": false,
       "playback_rate": 1.0,
       "reversed_playback_rate": 1.0,
-      "notes": "",
+      "notes": "Centrarea + matricea de covarianta - primul pas algebric. Construim matricea X cu fetele pe coloane: 1850 (pixeli) x 1217 (fete). Scadem media MIU = O SINGURA imagine 'fata medie' (media tuturor fetelor) din fiecare coloana. Obtinem X tilda. ANALOGIE non-math: imagineaza ca facem o 'fata medie' din toate fetele din album. Apoi scadem aceasta fata medie din fiecare fata - asa nu vedem 'cat de mult e o fata = fata umana medie', ci 'cat se ABATE fiecare fata de la medie' - acolo e identitatea. MATRICEA DE COVARIANTA: C = (1/n) * X_tilda * X_tilda^T. C are dimensiunea 1850 x 1850. Capteaza CUM VARIAZA TRASATURILE IMPREUNA - daca cand iese nasul, iese si fruntea (sunt corelate). 3 PROPRIETATI CHEIE: simetrica + pozitiv semi-definita => ORTOGONAL DIAGONALIZABILA. Putem gasi o baza ortonormata in care C devine DIAGONALA. Asta deblocheaza PCA-ul - urmeaza pe s07.",
       "dedent_notes": true,
       "skip_animations": false,
       "src": null,
@@ -67,15 +67,15 @@
       "src": null,
       "type": "video",
       "direction": "horizontal",
-      "file": "slides\\files\\S06FataMedie\\89e0b66e31a2719a36422d60ea6f2c7fdde8a4637adf3d9b37f179129ca46165.mp4",
-      "rev_file": "slides\\files\\S06FataMedie\\89e0b66e31a2719a36422d60ea6f2c7fdde8a4637adf3d9b37f179129ca46165.mp4"
+      "file": "slides\\files\\S06FataMedie\\ecd81d2d72945fcf7da09d41f353e1b6332042b872448b434f22827505471e4d.mp4",
+      "rev_file": "slides\\files\\S06FataMedie\\ecd81d2d72945fcf7da09d41f353e1b6332042b872448b434f22827505471e4d.mp4"
     },
     {
       "loop": false,
       "auto_next": false,
       "playback_rate": 1.0,
       "reversed_playback_rate": 1.0,
-      "notes": "",
+      "notes": "Centrarea + matricea de covarianta - primul pas algebric. Construim matricea X cu fetele pe coloane: 1850 (pixeli) x 1217 (fete). Scadem media MIU = O SINGURA imagine 'fata medie' (media tuturor fetelor) din fiecare coloana. Obtinem X tilda. ANALOGIE non-math: imagineaza ca facem o 'fata medie' din toate fetele din album. Apoi scadem aceasta fata medie din fiecare fata - asa nu vedem 'cat de mult e o fata = fata umana medie', ci 'cat se ABATE fiecare fata de la medie' - acolo e identitatea. MATRICEA DE COVARIANTA: C = (1/n) * X_tilda * X_tilda^T. C are dimensiunea 1850 x 1850. Capteaza CUM VARIAZA TRASATURILE IMPREUNA - daca cand iese nasul, iese si fruntea (sunt corelate). 3 PROPRIETATI CHEIE: simetrica + pozitiv semi-definita => ORTOGONAL DIAGONALIZABILA. Putem gasi o baza ortonormata in care C devine DIAGONALA. Asta deblocheaza PCA-ul - urmeaza pe s07.",
       "dedent_notes": true,
       "skip_animations": false,
       "src": null,

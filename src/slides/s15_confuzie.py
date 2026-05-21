@@ -74,4 +74,13 @@ class S15Confuzie(SceneSlide):
         )
         self.play(FadeIn(cm, shift=0.1 * UP), run_time=0.7)
         self.wait(2.0)
-        self.next_slide()
+        self.next_slide(notes=(
+            "MATRICEA DE CONFUZIE - tipologia erorilor. "
+            "Linii = clasa reala. Coloane = predictia modelului. Diagonala = corecte. "
+            "**George W. Bush, 103/106 corecte = 97% recall** - cel mai bine prinsa clasa. "
+            "Si totodata cea mai mare ca dimensiune (106 imagini in test). "
+            "La extrema: **Sharon 62% recall din 16 exemple**. Cel mai prost prinsa, cel mai putine imagini. "
+            "DIAGNOSTIC CHEIE: erorile ALUNECA spre clasa majoritara. NU metoda esueaza, ci dezechilibru de date. "
+            "ANALOGIE non-math: la un examen cu 10 elevi din clasa A si 1 din clasa B, profesorul (modelul) "
+            "naturalmente invata mai bine clasa A. *Class weight balanced* compenseaza partial, dar nu inlocuieste exemple lipsa."
+        ))

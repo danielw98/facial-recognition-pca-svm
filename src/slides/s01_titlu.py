@@ -71,13 +71,21 @@ class S01Titlu(SceneSlide):
         site_url.next_to(lead, DOWN, buff=0.40)
 
         # Authors blocks - LaTeX (kerning curat la sizes mici).
+        # Two coordinators: tight inner buff keeps them as one visual unit,
+        # distinct from the author rows above (wider outer buff).
+        coord_block = VGroup(
+            Tex(_tex_safe(r"Coordonatori: Conf.\ dr.\ Alina Claudia Petrescu-Niță"),
+                color=Palette.INK_MUTED_ON_DARK, font_size=22),
+            Tex(_tex_safe(r"Drd.\ Aurelia-Mihaela Bodeanu"),
+                color=Palette.INK_MUTED_ON_DARK, font_size=22),
+        ).arrange(DOWN, buff=0.08, aligned_edge=Layout.LEFT_EDGE * 0)
+
         authors_left = VGroup(
             Tex(_tex_safe(r"\textbf{WAGNER Ștefan-Daniel}"),
                 color=Palette.INK_ON_DARK, font_size=28),
             Tex(_tex_safe(r"\textbf{OLTEAN Dan-Gabriel} $\cdot$ \textbf{MATVEEV Victor-Nicolae}"),
                 color=Palette.INK_ON_DARK, font_size=28),
-            Tex(_tex_safe(r"Coordonator: Conf.\ dr.\ Alina Claudia Petrescu-Niță"),
-                color=Palette.INK_MUTED_ON_DARK, font_size=22),
+            coord_block,
         ).arrange(DOWN, buff=0.16, aligned_edge=Layout.LEFT_EDGE * 0)
 
         authors_right = VGroup(
@@ -89,11 +97,16 @@ class S01Titlu(SceneSlide):
                 color=Palette.INK_MUTED_ON_DARK, font_size=22),
         ).arrange(DOWN, buff=0.12)
 
-        # Position author blocks at the very bottom (leaves room above for lead)
-        authors_left.move_to((Layout.LEFT_EDGE + Layout.MARGIN_X + authors_left.width / 2,
-                              Layout.BOTTOM_EDGE + 0.7, 0.0))
+        # Position author blocks at the very bottom (leaves room above for lead).
+        # Right block keeps its center anchor near the bottom edge.
         authors_right.move_to((Layout.RIGHT_EDGE - Layout.MARGIN_X - authors_right.width / 2,
                                Layout.BOTTOM_EDGE + 0.7, 0.0))
+        # Left block now carries two coordinator lines. Set x via center, then
+        # align its BOTTOM to the right block's bottom so the extra line grows
+        # upward instead of clipping past BOTTOM_EDGE (-4.0).
+        authors_left.move_to((Layout.LEFT_EDGE + Layout.MARGIN_X + authors_left.width / 2,
+                              Layout.BOTTOM_EDGE + 0.7, 0.0))
+        authors_left.align_to(authors_right, DOWN)
 
         # Animate
         self.play(FadeIn(eyebrow, shift=0.2 * UP), run_time=0.6)
@@ -103,6 +116,17 @@ class S01Titlu(SceneSlide):
         self.play(FadeIn(site_url), run_time=0.5)
         self.play(FadeIn(authors_left), FadeIn(authors_right), run_time=0.8)
         self.wait(1.5)
+        self.next_slide(notes=(
+            "Buna ziua. Va prezentam un proiect de **recunoastere faciala** in care aratam cum doua instrumente clasice de algebra liniara - "
+            "**diagonalizarea matricei de covarianta** si **descompunerea in valori singulare** - rezolva in practica o problema reala. "
+            "Eu sunt Daniel, alaturi de Dan si Victor. Coordonator: doamna conf. dr. Petrescu-Nita. "
+            "ACCESS NON-MATH: pentru cine nu are background matematic - vom vedea cum o fotografie devine UN PUNCT intr-un spatiu, "
+            "cum acel punct se traduce in IDENTITATE prin algebra, si cum aceleasi tehnici sunt folosite la Google PageRank, "
+            "Netflix recomandari, JPEG, si chiar ecuatia lui Schrodinger din fizica cuantica. "
+            "DEMO: pe marv.danielwagner.ro - site live cu eigenfaces interactive si metrici detaliate. "
+            "Sub-titlul spune totul: aplicatii ale diagonalizarii si SVD. "
+            "TRANZITIE (click): 'Hai sa incepem cu problema.'"
+        ))
         # The cover ends as a single slide. Earlier we had next_slide() here
         # followed by FadeOut(everything) as an "organic" dark->dark
         # transition into s01b, but that left the presenter with an empty

@@ -80,7 +80,20 @@ class S08PCALagrange(SceneSlide):
         # bordaj la inceput de slide unde textul apare la opacitate full
         # pentru un frame inainte ca animatia stroke-by-stroke sa inceapa.
         self.play(FadeIn(badge), FadeIn(title), run_time=1.0)
-        self.next_slide()
+        self.next_slide(notes=(
+            "PCA via LAGRANGE - JUSTIFICAREA MATEMATICA a PCA-ului. "
+            "PROBLEMA: gaseste directia unitara w care MAXIMIZEAZA varianta proiectiei datelor. "
+            "Formal: max w^T C w cu constrangerea ||w|| = 1. "
+            "INTUITIE non-math: imagineaza un nor de puncte in spatiu. Cauti axa pe care daca proiectezi punctele, "
+            "ele se intind cel mai mult (varianta maxima). Asta e 'directia principala' a norului. "
+            "TEHNICA: multiplicatori Lagrange. L(w, lambda) = w^T C w - lambda(w^T w - 1). "
+            "Gradient zero => **C w = lambda w**. "
+            "REZULTAT MAGIC: directia optima ESTE CHIAR un vector propriu al lui C. "
+            "Varianta proiectiei = chiar valoarea proprie lambda. "
+            "DEC ORDONAM valorile proprii descrescator. Primul vector propriu = directia de cea mai mare varianta. "
+            "Al doilea = a doua. Si asa mai departe. **ASTA e PCA**. "
+            "TRANZITIE: 'Cum arata acesti vectori proprii ca imagini? (eigenfaces)' -> s09."
+        ))
         self.play(FadeIn(prob[0]), Write(prob[1]), run_time=1.0)
         self.next_slide()
         self.play(FadeIn(lagr[0]), Write(lagr[1]), run_time=1.0)

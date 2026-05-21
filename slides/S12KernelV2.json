@@ -1,0 +1,121 @@
+{
+  "slides": [
+    {
+      "loop": false,
+      "auto_next": false,
+      "playback_rate": 1.0,
+      "reversed_playback_rate": 1.0,
+      "notes": "KERNEL TRICK - momentul cel mai vizual al prezentarii. Doua clase pe podea (planul 2D): una in interior (cerc mic), alta pe inel exterior. **NICIO DREAPTA** nu le separa in plan. PROVOCAREA (non-math): cum desenezi UN linie care sa puna clase diferite pe parti diferite, cand una e inauntrul celeilalte? Imposibil cu o linie dreapta. SOLUTIE: RIDICAM punctele intr-un spatiu de dimensiune mai mare. Aplicam phi(x) = (x1, x2, ||x||^2) - adaugam a treia coordonata = distanta la patrat de origine. Punctele din interior (distanta mica) raman jos. Punctele de pe inel (distanta mare) urca sus. ANALOGIE non-math: imagineaza covorul pe care se afla punctele - daca il TRAGI in mijloc in sus ca un cort, punctele de centru raman jos, dar punctele de pe inel exterior raman pe podea. Acum un PLAN ORIZONTAL le separa. TRUCUL: nu calculam phi explicit niciodata. Folosim direct produsul scalar K(x,x') = exp(-gamma||x-x'||^2). Acest RBF kernel corespunde IMPLICIT unui spatiu infinit dimensional. Wow tehnic - lasati animatia sa curga complet.",
+      "dedent_notes": true,
+      "skip_animations": false,
+      "src": null,
+      "type": "video",
+      "direction": "horizontal",
+      "file": "slides\\files\\S12KernelV2\\227cd043b79eec0b7b1f0812dc050cd56db0c0389d81a17e321b8a5da9f1374d.mp4",
+      "rev_file": "slides\\files\\S12KernelV2\\227cd043b79eec0b7b1f0812dc050cd56db0c0389d81a17e321b8a5da9f1374d.mp4"
+    },
+    {
+      "loop": false,
+      "auto_next": false,
+      "playback_rate": 1.0,
+      "reversed_playback_rate": 1.0,
+      "notes": "",
+      "dedent_notes": true,
+      "skip_animations": false,
+      "src": null,
+      "type": "video",
+      "direction": "horizontal",
+      "file": "slides\\files\\S12KernelV2\\90b4ba32fa70f492c90a2812db7a173fcf1fcd11bf308e4a28cee62f2cbfd81e.mp4",
+      "rev_file": "slides\\files\\S12KernelV2\\90b4ba32fa70f492c90a2812db7a173fcf1fcd11bf308e4a28cee62f2cbfd81e.mp4"
+    },
+    {
+      "loop": false,
+      "auto_next": false,
+      "playback_rate": 1.0,
+      "reversed_playback_rate": 1.0,
+      "notes": "",
+      "dedent_notes": true,
+      "skip_animations": false,
+      "src": null,
+      "type": "video",
+      "direction": "horizontal",
+      "file": "slides\\files\\S12KernelV2\\9b4c8c37c5e39096516c2834653fe13385175802b7991d7569f6d9133973b071.mp4",
+      "rev_file": "slides\\files\\S12KernelV2\\9b4c8c37c5e39096516c2834653fe13385175802b7991d7569f6d9133973b071.mp4"
+    },
+    {
+      "loop": false,
+      "auto_next": false,
+      "playback_rate": 1.0,
+      "reversed_playback_rate": 1.0,
+      "notes": "",
+      "dedent_notes": true,
+      "skip_animations": false,
+      "src": null,
+      "type": "video",
+      "direction": "horizontal",
+      "file": "slides\\files\\S12KernelV2\\3808d87cdd81512b13c95c3e32fdc9a6661b73dafc99beca070c9b96f604393f.mp4",
+      "rev_file": "slides\\files\\S12KernelV2\\3808d87cdd81512b13c95c3e32fdc9a6661b73dafc99beca070c9b96f604393f.mp4"
+    },
+    {
+      "loop": false,
+      "auto_next": false,
+      "playback_rate": 1.0,
+      "reversed_playback_rate": 1.0,
+      "notes": "",
+      "dedent_notes": true,
+      "skip_animations": false,
+      "src": null,
+      "type": "video",
+      "direction": "horizontal",
+      "file": "slides\\files\\S12KernelV2\\84523791ed70dba03914264e7c945bb516078a2b6d2b4b4307e58d53060a2229.mp4",
+      "rev_file": "slides\\files\\S12KernelV2\\84523791ed70dba03914264e7c945bb516078a2b6d2b4b4307e58d53060a2229.mp4"
+    },
+    {
+      "loop": false,
+      "auto_next": false,
+      "playback_rate": 1.0,
+      "reversed_playback_rate": 1.0,
+      "notes": "",
+      "dedent_notes": true,
+      "skip_animations": false,
+      "src": null,
+      "type": "video",
+      "direction": "horizontal",
+      "file": "slides\\files\\S12KernelV2\\6a42c2a1ce5368b1a4e53d195f0b3356b70aa469142c329e45f6bc35fa96d2a9.mp4",
+      "rev_file": "slides\\files\\S12KernelV2\\6a42c2a1ce5368b1a4e53d195f0b3356b70aa469142c329e45f6bc35fa96d2a9.mp4"
+    },
+    {
+      "loop": false,
+      "auto_next": false,
+      "playback_rate": 1.0,
+      "reversed_playback_rate": 1.0,
+      "notes": "",
+      "dedent_notes": true,
+      "skip_animations": false,
+      "src": null,
+      "type": "video",
+      "direction": "horizontal",
+      "file": "slides\\files\\S12KernelV2\\4e3b1e823b19061de864ea1d52d32dba2dccc2d2caeeb66209b65d46931da70c.mp4",
+      "rev_file": "slides\\files\\S12KernelV2\\4e3b1e823b19061de864ea1d52d32dba2dccc2d2caeeb66209b65d46931da70c.mp4"
+    },
+    {
+      "loop": false,
+      "auto_next": false,
+      "playback_rate": 1.0,
+      "reversed_playback_rate": 1.0,
+      "notes": "KERNEL TRICK - momentul cel mai vizual al prezentarii. Doua clase pe podea (planul 2D): una in interior (cerc mic), alta pe inel exterior. **NICIO DREAPTA** nu le separa in plan. PROVOCAREA (non-math): cum desenezi UN linie care sa puna clase diferite pe parti diferite, cand una e inauntrul celeilalte? Imposibil cu o linie dreapta. SOLUTIE: RIDICAM punctele intr-un spatiu de dimensiune mai mare. Aplicam phi(x) = (x1, x2, ||x||^2) - adaugam a treia coordonata = distanta la patrat de origine. Punctele din interior (distanta mica) raman jos. Punctele de pe inel (distanta mare) urca sus. ANALOGIE non-math: imagineaza covorul pe care se afla punctele - daca il TRAGI in mijloc in sus ca un cort, punctele de centru raman jos, dar punctele de pe inel exterior raman pe podea. Acum un PLAN ORIZONTAL le separa. TRUCUL: nu calculam phi explicit niciodata. Folosim direct produsul scalar K(x,x') = exp(-gamma||x-x'||^2). Acest RBF kernel corespunde IMPLICIT unui spatiu infinit dimensional. Wow tehnic - lasati animatia sa curga complet.",
+      "dedent_notes": true,
+      "skip_animations": false,
+      "src": null,
+      "type": "video",
+      "direction": "horizontal",
+      "file": "slides\\files\\S12KernelV2\\22c5a4080e2a0136b0556986d6e28f78ce31bbefb75db9893c215e4e82a2b16b.mp4",
+      "rev_file": "slides\\files\\S12KernelV2\\22c5a4080e2a0136b0556986d6e28f78ce31bbefb75db9893c215e4e82a2b16b.mp4"
+    }
+  ],
+  "resolution": [
+    1920,
+    1080
+  ],
+  "background_color": "#f6f2ea"
+}

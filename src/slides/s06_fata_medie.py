@@ -72,7 +72,18 @@ class S06FataMedie(SceneSlide):
         title.next_to(badge, DOWN, buff=0.20).align_to(badge, LEFT)
 
         self.play(FadeIn(badge), Write(title), run_time=1.2)
-        self.next_slide()
+        self.next_slide(notes=(
+            "Centrarea + matricea de covarianta - primul pas algebric. "
+            "Construim matricea X cu fetele pe coloane: 1850 (pixeli) x 1217 (fete). "
+            "Scadem media MIU = O SINGURA imagine 'fata medie' (media tuturor fetelor) din fiecare coloana. Obtinem X tilda. "
+            "ANALOGIE non-math: imagineaza ca facem o 'fata medie' din toate fetele din album. "
+            "Apoi scadem aceasta fata medie din fiecare fata - asa nu vedem 'cat de mult e o fata = fata umana medie', "
+            "ci 'cat se ABATE fiecare fata de la medie' - acolo e identitatea. "
+            "MATRICEA DE COVARIANTA: C = (1/n) * X_tilda * X_tilda^T. C are dimensiunea 1850 x 1850. "
+            "Capteaza CUM VARIAZA TRASATURILE IMPREUNA - daca cand iese nasul, iese si fruntea (sunt corelate). "
+            "3 PROPRIETATI CHEIE: simetrica + pozitiv semi-definita => ORTOGONAL DIAGONALIZABILA. "
+            "Putem gasi o baza ortonormata in care C devine DIAGONALA. Asta deblocheaza PCA-ul - urmeaza pe s07."
+        ))
 
         # ── Beat 1: X (d x n) ───────────────────────────────────────────────
         X_pos  = (-3.2, 0.1, 0.0)

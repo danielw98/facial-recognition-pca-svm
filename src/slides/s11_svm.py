@@ -134,7 +134,19 @@ class S11SVM(SceneSlide):
                               lag_ratio=0.04), run_time=1.5)
         self.play(FadeIn(lbl_A), FadeIn(lbl_B), run_time=0.4)
         self.play(FadeIn(title), run_time=0.5)
-        self.next_slide()
+        self.next_slide(notes=(
+            "SVM in 2D - intuitie. Doua clase: +1 si -1. Vrem o LINIE care le separa. "
+            "Dar NU orice linie - aceea care lasa CEA MAI MARE BANDA DE SIGURANTA intre clase. "
+            "ANALOGIE non-math: imagineaza o autostrada cu doua trotuare. Vrei sa pictezi linia centrala "
+            "astfel incat sa fie cat mai DEPARTE de ambele trotuare. Daca un picaturi mici de vopsea o iau in lateral, "
+            "tot raman pe partea corecta a liniei. "
+            "MATH: latimea benzii = 2/||w||. Maximizam marginea <=> minimizam (1/2)||w||^2 "
+            "cu constrangerile ca toate punctele +1 sa fie pe o parte, -1 pe alta. "
+            "VECTORII SUPORT: punctele care 'opresc' banda - cele care ating exact marginea. "
+            "Doar ELE determina linia. Restul ar putea sa dispara fara sa schimbe nimic. "
+            "ANALOGIE: doar lampile cele mai aproape de marginea autostrazii decid latimea benzii de iluminare; "
+            "lampile din departare nu conteaza pentru linia centrala."
+        ))
 
         # --- Phase 2: hiperplan + w arrow ---
         hp = self._make_hyperplane(ax, w, b)

@@ -307,7 +307,7 @@ def slides_dev():
     )
 
 
-# ── Local preview shortcuts (dev :5050, served from web/static/generated/) ──
+# ── Local preview shortcuts (dev :5000, served from web/static/generated/) ──
 # Permit rute scurte (`/local`, `/videos`, `/probes`) in loc de URL-uri lungi
 # `/static/generated/...`. Folosite cand reviewuim deck-ul local pe LAN.
 
@@ -496,4 +496,4 @@ def server_error(e):
 
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5050, debug=True)
+    app.run(host="0.0.0.0", port=5000, debug=True)

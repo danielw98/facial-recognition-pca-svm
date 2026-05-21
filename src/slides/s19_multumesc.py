@@ -141,3 +141,15 @@ class S19Multumesc(SceneSlide):
         self.play(FadeIn(qr), run_time=0.7)
         self.play(FadeIn(authors_block), run_time=0.5)
         self.wait(2.5)
+        self.next_slide(notes=(
+            "**Scaneaza** - QR code spre marv.danielwagner.ro. "
+            "Site live cu: eigenfaces interactive, metrici detaliate, matricea de confuzie, performanta per clasa, referat PDF, cod sursa pe GitHub. "
+            "Va multumim pentru atentie. Suntem deschisi pentru intrebari. "
+            "Q&A PREGATIRI - intrebari frecvente: "
+            "1) **De ce 150 componente?** Pentru ~95% varianta cumulativa - reducere de la 1850 dimensiuni la 150. "
+            "2) **De ce SVM peste KNN?** Margine maxima + soft margin pe date zgomotoase. SVM mai robust la outlieri. "
+            "3) **Ce face whitening in PCA?** Rescaleaza componentele PCA - critic pentru kernel RBF (distantele devin comparabile pe toate axele). "
+            "4) **Ce este kernel RBF?** Implicit, masoara distanta in spatiu infinit dimensional. exp(-gamma*||x-x'||^2). "
+            "5) **Cum scaleaza la mai multe persoane?** SVM one-vs-rest scaleaza linear cu numarul de clase. "
+            "Co-autori: Wagner (eu), Oltean, Matveev. Coordonator: conf. dr. Alina Claudia Petrescu-Nita."
+        ))
